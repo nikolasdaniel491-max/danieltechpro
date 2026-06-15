@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ArrowRight } from "lucide-react";
 import Chatbot from "./Chatbot";
 import IntroLoader from "./IntroLoader";
+import logoAsset from "@/assets/ds-logo.asset.json";
 
 const NAV = [
   { to: "/", label: "Home" },
@@ -34,10 +35,12 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <Link to="/" className="group flex items-center gap-2">
-            <span className="grid h-9 w-9 place-items-center rounded-lg bg-gradient-to-br from-[#4F8EF7] to-[#6C63FF] text-sm font-bold text-white shadow-[0_0_24px_rgba(79,142,247,0.6)]">
-              DS
-            </span>
+          <Link to="/" className="group flex items-center gap-2.5">
+            <img
+              src={logoAsset.url}
+              alt="Danny Solutions logo"
+              className="h-10 w-10 rounded-lg object-contain drop-shadow-[0_0_18px_rgba(79,142,247,0.55)]"
+            />
             <span className="font-display text-lg font-bold tracking-tight">
               Danny <span className="text-[#4F8EF7]">Solutions</span>
             </span>
@@ -107,8 +110,8 @@ function Footer() {
     <footer className="mt-24 border-t border-[rgba(79,142,247,0.15)] bg-[#051127]/60">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-3">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="grid h-9 w-9 place-items-center rounded-lg bg-gradient-to-br from-[#4F8EF7] to-[#6C63FF] text-sm font-bold text-white">DS</span>
+          <div className="flex items-center gap-2.5">
+            <img src={logoAsset.url} alt="Danny Solutions" className="h-10 w-10 rounded-lg object-contain" />
             <span className="font-display text-lg font-bold">Danny Solutions</span>
           </div>
           <p className="mt-4 max-w-sm text-sm text-muted-foreground">
