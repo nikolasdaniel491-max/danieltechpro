@@ -66,6 +66,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:description", content: "Premium web design, Odoo development, and AI automation that drives real business growth." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Danny Solutions — Web · Odoo · AI Automation" },
+      { name: "twitter:description", content: "Premium web design, Odoo development, and AI automation that drives real business growth." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/0d2320ca-619b-4907-81c6-0f0b20e47a8a/id-preview-69ce7e96--03644802-0f20-4151-824a-9f6000d57cca.lovable.app-1781501324772.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/0d2320ca-619b-4907-81c6-0f0b20e47a8a/id-preview-69ce7e96--03644802-0f20-4151-824a-9f6000d57cca.lovable.app-1781501324772.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
