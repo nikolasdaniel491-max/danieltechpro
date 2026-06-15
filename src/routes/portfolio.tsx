@@ -18,13 +18,16 @@ export const Route = createFileRoute("/portfolio")({
 const FILTERS = ["All", "Web Design", "Odoo", "AI", "eCommerce"] as const;
 type Filter = (typeof FILTERS)[number];
 
-const PROJECTS: { title: string; cat: Exclude<Filter, "All">; desc: string; tone: string }[] = [
-  { title: "Aurora Studio", cat: "Web Design", desc: "Framer-built brand site for a boutique design studio.", tone: "from-[#4F8EF7] to-[#6C63FF]" },
-  { title: "Mensah Logistics ERP", cat: "Odoo", desc: "Custom Odoo modules unifying fleet, sales and inventory.", tone: "from-[#22d3ee] to-[#4F8EF7]" },
-  { title: "SupportPilot AI", cat: "AI", desc: "AI assistant handling 70% of inbound customer support.", tone: "from-[#6C63FF] to-[#a855f7]" },
-  { title: "Nova Apparel Store", cat: "eCommerce", desc: "Shopify store + Merchant feed driving 3.2x ROAS.", tone: "from-[#f59e0b] to-[#ef4444]" },
-  { title: "Hearth & Hue", cat: "Web Design", desc: "Editorial WordPress site for a home-decor brand.", tone: "from-[#ec4899] to-[#6C63FF]" },
-  { title: "Volt Lead Engine", cat: "AI", desc: "Autonomous outbound agent qualifying B2B leads nightly.", tone: "from-[#10b981] to-[#4F8EF7]" },
+const PROJECTS: { title: string; cat: Exclude<Filter, "All">; desc: string; tone: string; img: string }[] = [
+  { title: "Aurora Studio", cat: "Web Design", desc: "Framer-built brand site for a boutique design studio.", tone: "from-[#4F8EF7] to-[#6C63FF]", img: "https://images.unsplash.com/photo-1559028012-481c04fa702d?w=900&q=80&auto=format&fit=crop" },
+  { title: "Mensah Logistics ERP", cat: "Odoo", desc: "Custom Odoo modules unifying fleet, sales and inventory.", tone: "from-[#22d3ee] to-[#4F8EF7]", img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&q=80&auto=format&fit=crop" },
+  { title: "SupportPilot AI", cat: "AI", desc: "AI assistant handling 70% of inbound customer support.", tone: "from-[#6C63FF] to-[#a855f7]", img: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900&q=80&auto=format&fit=crop" },
+  { title: "Nova Apparel Store", cat: "eCommerce", desc: "Shopify store + Merchant feed driving 3.2x ROAS.", tone: "from-[#f59e0b] to-[#ef4444]", img: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900&q=80&auto=format&fit=crop" },
+  { title: "Hearth & Hue", cat: "Web Design", desc: "Editorial WordPress site for a home-decor brand.", tone: "from-[#ec4899] to-[#6C63FF]", img: "https://images.unsplash.com/photo-1618220179428-22790b461013?w=900&q=80&auto=format&fit=crop" },
+  { title: "Volt Lead Engine", cat: "AI", desc: "Autonomous outbound agent qualifying B2B leads nightly.", tone: "from-[#10b981] to-[#4F8EF7]", img: "https://images.unsplash.com/photo-1535378917042-10a22c95931a?w=900&q=80&auto=format&fit=crop" },
+  { title: "Lumen Analytics", cat: "Web Design", desc: "SaaS dashboard marketing site with motion-rich hero.", tone: "from-[#4F8EF7] to-[#22d3ee]", img: "https://images.unsplash.com/photo-1551434678-e076c223a692?w=900&q=80&auto=format&fit=crop" },
+  { title: "Kente Crafts", cat: "eCommerce", desc: "WooCommerce store + Google Merchant feed for artisan brand.", tone: "from-[#f59e0b] to-[#ec4899]", img: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=900&q=80&auto=format&fit=crop" },
+  { title: "Bloom CRM", cat: "Odoo", desc: "Odoo CRM customization with automated lead routing.", tone: "from-[#22d3ee] to-[#6C63FF]", img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&q=80&auto=format&fit=crop" },
 ];
 
 function Portfolio() {
@@ -67,10 +70,15 @@ function Portfolio() {
           {filtered.map((p, i) => (
             <Reveal key={p.title} delay={i * 0.05}>
               <div className="glass card-hover group relative overflow-hidden">
-                <div className={`relative h-48 bg-gradient-to-br ${p.tone}`}>
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.25),transparent_60%)]" />
-                  <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,rgba(9,12,27,0.85))]" />
-                  <span className="absolute left-4 top-4 rounded-full border border-white/30 bg-black/30 px-3 py-1 text-xs font-medium text-white backdrop-blur">
+                <div className={`relative h-52 bg-gradient-to-br ${p.tone} overflow-hidden`}>
+                  <img
+                    src={p.img}
+                    alt={p.title}
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover opacity-80 transition duration-500 group-hover:scale-110 group-hover:opacity-100"
+                  />
+                  <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_30%,rgba(9,12,27,0.9))]" />
+                  <span className="absolute left-4 top-4 rounded-full border border-white/30 bg-black/40 px-3 py-1 text-xs font-medium text-white backdrop-blur">
                     {p.cat}
                   </span>
                   <div className="absolute inset-0 opacity-0 transition group-hover:opacity-100">

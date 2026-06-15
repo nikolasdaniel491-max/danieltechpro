@@ -1,10 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { TypeAnimation } from "react-type-animation";
-import { ArrowRight, Globe, Cog, Bot, ShoppingCart, Zap, Target, Shield, Star } from "lucide-react";
+import { ArrowRight, Globe, Cog, Bot, ShoppingCart, Zap, Target, Shield, Star, ExternalLink, CheckCircle2 } from "lucide-react";
 import ParticleField from "@/components/ParticleField";
 import Reveal from "@/components/Reveal";
 import StatCounter from "@/components/StatCounter";
 import PlatformMarquee from "@/components/PlatformMarquee";
+
+const FIVERR_URL = "https://www.fiverr.com/sellers/danielgabriel0";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -77,7 +79,9 @@ function Home() {
           <Reveal delay={0.4}>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
               <Link to="/portfolio" className="btn-primary">View Our Work <ArrowRight size={16} /></Link>
-              <Link to="/contact" className="btn-ghost">Let's Talk</Link>
+              <a href={FIVERR_URL} target="_blank" rel="noreferrer" className="btn-ghost">
+                Let's Talk on Fiverr <ExternalLink size={16} />
+              </a>
             </div>
           </Reveal>
         </div>
@@ -179,6 +183,53 @@ function Home() {
         <div className="mt-10 text-center">
           <Link to="/testimonials" className="btn-ghost">See All Testimonials <ArrowRight size={16} /></Link>
         </div>
+      </section>
+
+      {/* FIVERR SECTION */}
+      <section className="mx-auto max-w-6xl px-6 py-20">
+        <Reveal>
+          <div className="glass relative overflow-hidden p-8 md:p-12">
+            <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#1dbf73]/20 blur-3xl" />
+            <div className="grid items-center gap-10 md:grid-cols-[1.4fr_1fr]">
+              <div>
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#1dbf73]/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#1dbf73]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#1dbf73] blink-dot" /> Top-Rated Seller
+                </span>
+                <h2 className="mt-4 font-display text-3xl font-bold md:text-5xl">
+                  Hire Us on <span className="text-[#1dbf73]">Fiverr</span>
+                </h2>
+                <p className="mt-4 max-w-xl text-muted-foreground">
+                  Prefer the safety of the Fiverr marketplace? Browse our gigs, read real reviews,
+                  and order securely with buyer protection — same team, same quality.
+                </p>
+                <ul className="mt-6 grid gap-2 text-sm md:grid-cols-2">
+                  {["Buyer-protected payments", "5★ verified reviews", "Fast 24h response", "30+ delivered orders"].map((b) => (
+                    <li key={b} className="flex items-center gap-2">
+                      <CheckCircle2 size={16} className="text-[#1dbf73]" /> {b}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <a href={FIVERR_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#1dbf73] px-6 py-3 text-sm font-semibold text-white shadow-[0_0_30px_rgba(29,191,115,0.45)] transition hover:scale-[1.03]">
+                    Visit Our Fiverr Profile <ExternalLink size={16} />
+                  </a>
+                  <Link to="/portfolio" className="btn-ghost">View Our Work <ArrowRight size={16} /></Link>
+                </div>
+              </div>
+              <div className="relative">
+                <div className="glass rounded-2xl p-6 text-center">
+                  <div className="mx-auto grid h-20 w-20 place-items-center rounded-2xl bg-[#1dbf73] text-3xl font-bold text-white shadow-[0_0_40px_rgba(29,191,115,0.5)]">fi</div>
+                  <div className="mt-4 font-display text-xl font-bold">danielgabriel0</div>
+                  <div className="mt-1 text-xs uppercase tracking-wider text-muted-foreground">Fiverr Seller</div>
+                  <div className="mt-4 flex justify-center gap-1 text-yellow-300">
+                    {Array.from({ length: 5 }).map((_, k) => <Star key={k} size={16} fill="currentColor" />)}
+                  </div>
+                  <p className="mt-2 text-xs text-muted-foreground">5.0 · Trusted worldwide</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </Reveal>
       </section>
 
       {/* FINAL CTA */}
