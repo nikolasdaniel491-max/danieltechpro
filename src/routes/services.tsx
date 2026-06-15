@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Globe, Cog, Bot, ShoppingCart, Palette, TrendingUp, Check } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, Globe, Cog, Bot, ShoppingCart, Palette, TrendingUp, Check, Plus, Minus } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
 import Reveal from "@/components/Reveal";
 
 export const Route = createFileRoute("/services")({
