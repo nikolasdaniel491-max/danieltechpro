@@ -1,20 +1,24 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { TypeAnimation } from "react-type-animation";
 import { ArrowRight, Globe, Cog, Bot, ShoppingCart, Zap, Target, Shield, Star, ExternalLink, CheckCircle2 } from "lucide-react";
-import ParticleField from "@/components/ParticleField";
 import Reveal from "@/components/Reveal";
 import StatCounter from "@/components/StatCounter";
 import PlatformMarquee from "@/components/PlatformMarquee";
+import heroImage from "@/assets/daniel-tech-hero.jpg";
+import ecommerceImage from "@/assets/project-ecommerce.jpg";
+import automationImage from "@/assets/project-automation.jpg";
 
 const FIVERR_URL = "https://www.fiverr.com/sellers/danielgabriel0";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Danny Solutions — Web Design, Odoo & AI Automation" },
+      { title: "Daniel Tech — Web Design, Odoo & AI Automation" },
       { name: "description", content: "We build digital experiences that drive real growth. Web design, Odoo development, and AI automation under one roof." },
-      { property: "og:title", content: "Danny Solutions — Web Design, Odoo & AI Automation" },
+      { property: "og:title", content: "Daniel Tech — Web Design, Odoo & AI Automation" },
       { property: "og:description", content: "We build digital experiences that drive real growth." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Home,
@@ -33,16 +37,25 @@ const WHY = [
   { icon: Shield, title: "Trusted Worldwide", desc: "Founders across 4 continents trust us to ship their flagship work." },
 ];
 
+const FEATURED_PROJECTS = [
+  { title: "Nova Fashion Commerce", cat: "eCommerce", result: "Premium storefront designed to turn browsing into buying.", img: ecommerceImage },
+  { title: "Atlas Operations", cat: "Odoo & AI", result: "One intelligent command center for sales, inventory, and approvals.", img: automationImage },
+  { title: "Velocity Product Launch", cat: "Web Design", result: "A cinematic digital launch experience built for a global audience.", img: heroImage },
+  { title: "Merchant Growth Suite", cat: "Google Merchant", result: "A refined commerce system built for discovery and conversion.", img: ecommerceImage },
+  { title: "AI Workflow Studio", cat: "Automation", result: "Smart workflows that simplify daily operations and reporting.", img: automationImage },
+  { title: "Digital Brand Platform", cat: "Development", result: "A fast, polished online presence designed to scale.", img: heroImage },
+];
+
 function Home() {
   return (
     <div>
       {/* HERO */}
-      <section className="relative isolate overflow-hidden">
-        <div className="absolute inset-0 -z-10">
-          <ParticleField />
-          <div className="absolute inset-0 bg-[radial-gradient(800px_400px_at_50%_10%,rgba(108,99,255,0.18),transparent_60%)]" />
-        </div>
-        <div className="mx-auto max-w-6xl px-6 pt-24 pb-32 text-center md:pt-32 md:pb-40">
+      <section className="relative isolate min-h-[calc(100svh-5rem)] overflow-hidden">
+        <img src={heroImage} alt="Daniel Tech digital design workspace" width={1920} height={1088} className="absolute inset-0 -z-20 h-full w-full object-cover object-[66%_center]" />
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(9,12,27,0.98)_0%,rgba(9,12,27,0.88)_42%,rgba(9,12,27,0.24)_78%,rgba(9,12,27,0.38)_100%)]" />
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(9,12,27,0.95)_0%,transparent_38%)]" />
+        <div className="mx-auto flex min-h-[calc(100svh-5rem)] max-w-7xl items-center px-6 py-20">
+          <div className="max-w-3xl text-left">
           <Reveal>
             <span className="inline-flex items-center gap-2 rounded-full border border-[rgba(79,142,247,0.4)] bg-[rgba(79,142,247,0.08)] px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-[#4F8EF7]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#4F8EF7] blink-dot" /> Now booking Q3 projects
@@ -50,13 +63,13 @@ function Home() {
           </Reveal>
           <Reveal delay={0.1}>
             <h1 className="mt-6 font-display text-4xl font-bold leading-[1.05] tracking-tight md:text-6xl lg:text-7xl">
-              We Build Digital Experiences
-              <br />
+              Daniel Tech Builds<br />
+              Digital Experiences<br />
               That Drive <span className="bg-gradient-to-r from-[#4F8EF7] to-[#6C63FF] bg-clip-text text-transparent text-glow">Real Growth</span>
             </h1>
           </Reveal>
           <Reveal delay={0.2}>
-            <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">
+            <p className="mt-6 max-w-2xl text-lg text-foreground/75">
               Web Design · Development · AI Automation — All Under One Roof
             </p>
           </Reveal>
@@ -77,13 +90,14 @@ function Home() {
             </div>
           </Reveal>
           <Reveal delay={0.4}>
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+            <div className="mt-10 flex flex-wrap items-center gap-4">
               <Link to="/portfolio" className="btn-primary">View Our Work <ArrowRight size={16} /></Link>
               <a href={FIVERR_URL} target="_blank" rel="noreferrer" className="btn-ghost">
                 Let's Talk on Fiverr <ExternalLink size={16} />
               </a>
             </div>
           </Reveal>
+          </div>
         </div>
       </section>
 
@@ -97,6 +111,38 @@ function Home() {
             <StatCounter end={100} suffix="%" label="Client Satisfaction" />
           </div>
         </Reveal>
+      </section>
+
+      {/* FEATURED PORTFOLIO */}
+      <section className="py-24">
+        <div className="mx-auto max-w-6xl px-6">
+          <Reveal>
+            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              <div>
+                <p className="text-sm uppercase tracking-[0.25em] text-primary">Selected work</p>
+                <h2 className="mt-2 font-display text-3xl font-bold md:text-5xl">Ideas Made Visible</h2>
+                <p className="mt-4 max-w-2xl text-muted-foreground">A closer look at the websites, commerce experiences, and intelligent systems we create.</p>
+              </div>
+              <Link to="/portfolio" className="btn-ghost shrink-0">View Full Portfolio <ArrowRight size={16} /></Link>
+            </div>
+          </Reveal>
+          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {FEATURED_PROJECTS.map((project, i) => (
+              <Reveal key={project.title} delay={i * 0.06}>
+                <Link to="/portfolio" className="group block overflow-hidden rounded-lg border border-border bg-card">
+                  <div className="aspect-[4/3] overflow-hidden">
+                    <img src={project.img} alt={`${project.title} project by Daniel Tech`} width={project.img === heroImage ? 1920 : 1408} height={project.img === heroImage ? 1088 : 1008} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                  </div>
+                  <div className="p-5">
+                    <div className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">{project.cat}</div>
+                    <h3 className="mt-2 font-display text-xl font-bold">{project.title}</h3>
+                    <p className="mt-2 text-sm text-muted-foreground">{project.result}</p>
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* SERVICES SNAPSHOT */}
@@ -136,7 +182,7 @@ function Home() {
       <section className="mx-auto max-w-6xl px-6 py-24">
         <Reveal>
           <h2 className="text-center font-display text-3xl font-bold md:text-5xl">
-            Why Choose <span className="text-[#4F8EF7]">Danny Solutions</span>
+            Why Choose <span className="text-[#4F8EF7]">Daniel Tech</span>
           </h2>
         </Reveal>
         <div className="mt-14 grid gap-6 md:grid-cols-3">

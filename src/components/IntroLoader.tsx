@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import logo from "@/assets/daniel-tech-logo.png";
 
 export default function IntroLoader() {
   const [show, setShow] = useState(true);
@@ -22,11 +23,9 @@ export default function IntroLoader() {
             transition={{ duration: 0.7, ease: "easeOut" }}
             className="flex flex-col items-center gap-4"
           >
-            <div className="grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-[#4F8EF7] to-[#6C63FF] text-lg font-bold text-white shadow-[0_0_48px_rgba(79,142,247,0.7)]">
-              DS
-            </div>
+            <img src={logo} alt="Daniel Tech" width={1024} height={1024} className="h-24 w-24 object-contain drop-shadow-[0_0_28px_rgba(79,142,247,0.6)]" />
             <div className="font-display text-2xl font-bold tracking-tight">
-              Danny <span className="text-[#4F8EF7]">Solutions</span>
+              Daniel <span className="text-primary">Tech</span>
             </div>
             <div className="h-[2px] w-40 overflow-hidden rounded-full bg-white/10">
               <motion.div

@@ -5,10 +5,12 @@ import Reveal from "@/components/Reveal";
 export const Route = createFileRoute("/testimonials")({
   head: () => ({
     meta: [
-      { title: "Testimonials — Danny Solutions" },
-      { name: "description", content: "What founders and operators say about working with Danny Solutions on Odoo, web, and AI projects." },
-      { property: "og:title", content: "Testimonials — Danny Solutions" },
+      { title: "Testimonials — Daniel Tech" },
+      { name: "description", content: "What founders and operators say about working with Daniel Tech on Odoo, web, and AI projects." },
+      { property: "og:title", content: "Testimonials — Daniel Tech" },
       { property: "og:description", content: "Trusted by businesses worldwide." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Testimonials,

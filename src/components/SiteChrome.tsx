@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ArrowRight } from "lucide-react";
 import Chatbot from "./Chatbot";
 import IntroLoader from "./IntroLoader";
-import logoAsset from "@/assets/ds-logo.asset.json";
+import logo from "@/assets/daniel-tech-logo.png";
 
 const NAV = [
   { to: "/", label: "Home" },
@@ -37,12 +37,14 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
           <Link to="/" className="group flex items-center gap-2.5">
             <img
-              src={logoAsset.url}
-              alt="Danny Solutions logo"
-              className="h-10 w-10 rounded-lg object-contain drop-shadow-[0_0_18px_rgba(79,142,247,0.55)]"
+              src={logo}
+              alt="Daniel Tech logo"
+              width={1024}
+              height={1024}
+              className="h-11 w-11 object-contain drop-shadow-[0_0_18px_rgba(79,142,247,0.55)]"
             />
             <span className="font-display text-lg font-bold tracking-tight">
-              Danny <span className="text-[#4F8EF7]">Solutions</span>
+              Daniel <span className="text-primary">Tech</span>
             </span>
           </Link>
 
@@ -111,8 +113,8 @@ function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-3">
         <div>
           <div className="flex items-center gap-2.5">
-            <img src={logoAsset.url} alt="Danny Solutions" className="h-10 w-10 rounded-lg object-contain" />
-            <span className="font-display text-lg font-bold">Danny Solutions</span>
+            <img src={logo} alt="Daniel Tech" width={1024} height={1024} loading="lazy" className="h-12 w-12 object-contain" />
+            <span className="font-display text-lg font-bold">Daniel Tech</span>
           </div>
           <p className="mt-4 max-w-sm text-sm text-muted-foreground">
             We design, build and automate digital experiences that drive real business growth.
@@ -135,7 +137,7 @@ function Footer() {
         </div>
       </div>
       <div className="border-t border-white/5 py-6 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} Danny Solutions. Crafted with care.
+        © {new Date().getFullYear()} Daniel Tech. Crafted with care.
       </div>
     </footer>
   );
