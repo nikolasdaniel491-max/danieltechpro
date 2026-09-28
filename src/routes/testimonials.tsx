@@ -5,22 +5,24 @@ import Reveal from "@/components/Reveal";
 export const Route = createFileRoute("/testimonials")({
   head: () => ({
     meta: [
-      { title: "Testimonials — Danny Solutions" },
-      { name: "description", content: "What founders and operators say about working with Danny Solutions on Odoo, web, and AI projects." },
-      { property: "og:title", content: "Testimonials — Danny Solutions" },
+      { title: "Testimonials — Daniel Tech" },
+      { name: "description", content: "What founders and operators say about working with Daniel Tech on Odoo, web, and AI projects." },
+      { property: "og:title", content: "Testimonials — Daniel Tech" },
       { property: "og:description", content: "Trusted by businesses worldwide." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Testimonials,
 });
 
 const T = [
-  { name: "Sarah Mensah", role: "Founder, Mensah Logistics", loc: "Accra, Ghana", initials: "SM", quote: "Danny rebuilt our entire Odoo workflow in three weeks. Our team went from juggling four tools to one clean system — sales doubled the following quarter." },
-  { name: "Marco Reyes", role: "COO, Volt Apparel", loc: "Madrid, Spain", initials: "MR", quote: "The AI support assistant Danny built handles 70% of our tickets autonomously. It's the single best ROI investment we made this year." },
+  { name: "Sarah Mensah", role: "Founder, Mensah Logistics", loc: "Accra, Ghana", initials: "SM", quote: "Daniel Tech rebuilt our entire Odoo workflow in three weeks. Our team went from juggling four tools to one clean system — sales doubled the following quarter." },
+  { name: "Marco Reyes", role: "COO, Volt Apparel", loc: "Madrid, Spain", initials: "MR", quote: "The AI support assistant Daniel Tech built handles 70% of our tickets autonomously. It's the single best ROI investment we made this year." },
   { name: "Priya Nair", role: "CMO, Hearth & Hue", loc: "Bengaluru, India", initials: "PN", quote: "Our new Framer website is everything we couldn't articulate. Clean, fast, on-brand, and conversions are up 38% in the first month." },
-  { name: "Daniel Owusu", role: "CEO, Nova Apparel", loc: "London, UK", initials: "DO", quote: "Danny set up our Google Merchant Center and optimized the product feed end-to-end. ROAS jumped to 3.2x within six weeks." },
+  { name: "Daniel Owusu", role: "CEO, Nova Apparel", loc: "London, UK", initials: "DO", quote: "Daniel Tech set up our Google Merchant Center and optimized the product feed end-to-end. ROAS jumped to 3.2x within six weeks." },
   { name: "Ines Albuquerque", role: "Director, Aurora Studio", loc: "Lisbon, Portugal", initials: "IA", quote: "He gets design. He gets dev. He gets business. Rare combination — and the work absolutely shows it. Highly, highly recommend." },
-  { name: "Kenji Watanabe", role: "Operations Lead, Tide Goods", loc: "Osaka, Japan", initials: "KW", quote: "Odoo customization plus an AI-powered lead engine. Clear communication, fast delivery, no surprises. Will be working with Danny again." },
+  { name: "Kenji Watanabe", role: "Operations Lead, Tide Goods", loc: "Osaka, Japan", initials: "KW", quote: "Odoo customization plus an AI-powered lead engine. Clear communication, fast delivery, no surprises. We will be working with Daniel Tech again." },
 ];
 
 function Testimonials() {

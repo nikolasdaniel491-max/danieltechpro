@@ -6,10 +6,12 @@ import Reveal from "@/components/Reveal";
 export const Route = createFileRoute("/portfolio")({
   head: () => ({
     meta: [
-      { title: "Portfolio — Danny Solutions" },
+      { title: "Portfolio — Daniel Tech" },
       { name: "description", content: "Real projects, real results. Web, Odoo, AI, and eCommerce work shipped for clients worldwide." },
-      { property: "og:title", content: "Portfolio — Danny Solutions" },
+      { property: "og:title", content: "Portfolio — Daniel Tech" },
       { property: "og:description", content: "Real projects. Real results." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Portfolio,

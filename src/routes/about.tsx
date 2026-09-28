@@ -6,10 +6,12 @@ import PlatformMarquee from "@/components/PlatformMarquee";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About — Danny Solutions" },
+      { title: "About — Daniel Tech" },
       { name: "description", content: "Meet Daniel Gabriel — a digital creator with 3+ years building Odoo, Framer, and AI-powered systems for businesses worldwide." },
-      { property: "og:title", content: "About — Danny Solutions" },
+      { property: "og:title", content: "About — Daniel Tech" },
       { property: "og:description", content: "Meet Daniel Gabriel — Odoo, Framer, and AI automation expert." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: About,
@@ -30,7 +32,7 @@ function About() {
         <Reveal>
           <h1 className="font-display text-4xl font-bold md:text-6xl">
             About <span className="relative inline-block">
-              Danny Solutions
+              Daniel Tech
               <span className="absolute -bottom-2 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-[#4F8EF7] to-transparent shadow-[0_0_16px_#4F8EF7]" />
             </span>
           </h1>

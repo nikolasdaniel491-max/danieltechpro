@@ -8,7 +8,7 @@ const QUICK = [
   "What services do you offer?",
   "How do I get started?",
   "What's your pricing?",
-  "Contact Danny",
+  "Contact Daniel Tech",
 ];
 
 function reply(q: string): string {
@@ -20,7 +20,7 @@ function reply(q: string): string {
     return "Our projects start from $200 depending on scope. Contact us for a custom quote!";
   }
   if (s.includes("start") || s.includes("contact") || s.includes("reach") || s.includes("hire")) {
-    return "You can reach Danny at danielagency528@gmail.com or visit our Contact page. You can also find him on Fiverr: fiverr.com/sellers/danielgabriel0";
+    return "You can reach Daniel Tech at danielagency528@gmail.com or visit our Contact page. You can also find us on Fiverr: fiverr.com/sellers/danielgabriel0";
   }
   if (s.includes("experience") || s.includes("about") || s.includes("who")) {
     return "Daniel Gabriel is a digital creator with 3+ years of experience in Odoo development, Framer web design, Google Merchant Center, and AI automation — helping businesses build modern, high-converting digital systems.";
@@ -28,13 +28,13 @@ function reply(q: string): string {
   if (s.includes("platform") || s.includes("tools")) {
     return "We work with Shopify, Wix, Odoo, Framer, WordPress, Webflow, Squarespace, and Joomla.";
   }
-  return "Great question! I'd recommend dropping us a note via the Contact page — Danny usually replies within 24 hours.";
+  return "Great question! I'd recommend dropping us a note via the Contact page — Daniel Tech usually replies within 24 hours.";
 }
 
 export default function Chatbot() {
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([
-    { from: "bot", text: "👋 Hi there! I'm Danny's AI assistant. I can help you learn about our services, pricing, or how to get started. What can I help you with today?" },
+    { from: "bot", text: "👋 Hi there! I'm the Daniel Tech AI assistant. I can help you learn about our services, pricing, or how to get started. What can I help you with today?" },
   ]);
   const [input, setInput] = useState("");
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -70,7 +70,7 @@ export default function Chatbot() {
                 </div>
                 <div>
                   <div className="flex items-center gap-2 text-sm font-semibold">
-                    Danny's AI Assistant
+                    Daniel Tech Assistant
                     <span className="h-2 w-2 rounded-full bg-green-500 blink-dot" />
                   </div>
                   <div className="text-xs text-muted-foreground">Ask me anything about our services!</div>
@@ -131,7 +131,7 @@ export default function Chatbot() {
       <button
         onClick={() => setOpen((v) => !v)}
         aria-label="Open chat"
-        title="Chat with Danny's Assistant 🤖"
+        title="Chat with Daniel Tech"
         className="group fixed bottom-6 right-6 z-50 grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-[#4F8EF7] to-[#6C63FF] text-white shadow-[0_0_30px_rgba(79,142,247,0.6)] hover:scale-105 transition-transform"
       >
         <MessageCircle size={22} />
