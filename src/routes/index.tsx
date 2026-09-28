@@ -7,6 +7,8 @@ import PlatformMarquee from "@/components/PlatformMarquee";
 import heroImage from "@/assets/daniel-tech-hero.jpg";
 import ecommerceImage from "@/assets/project-ecommerce.jpg";
 import automationImage from "@/assets/project-automation.jpg";
+import webDesignImage from "@/assets/project-web-design.jpg";
+import merchantImage from "@/assets/project-merchant.jpg";
 
 const FIVERR_URL = "https://www.fiverr.com/sellers/danielgabriel0";
 
@@ -40,10 +42,10 @@ const WHY = [
 const FEATURED_PROJECTS = [
   { title: "Nova Fashion Commerce", cat: "eCommerce", result: "Premium storefront designed to turn browsing into buying.", img: ecommerceImage },
   { title: "Atlas Operations", cat: "Odoo & AI", result: "One intelligent command center for sales, inventory, and approvals.", img: automationImage },
-  { title: "Velocity Product Launch", cat: "Web Design", result: "A cinematic digital launch experience built for a global audience.", img: heroImage },
-  { title: "Merchant Growth Suite", cat: "Google Merchant", result: "A refined commerce system built for discovery and conversion.", img: ecommerceImage },
+  { title: "Velocity Product Launch", cat: "Web Design", result: "A cinematic digital launch experience built for a global audience.", img: webDesignImage },
+  { title: "Merchant Growth Suite", cat: "Google Merchant", result: "A refined commerce system built for discovery and conversion.", img: merchantImage },
   { title: "AI Workflow Studio", cat: "Automation", result: "Smart workflows that simplify daily operations and reporting.", img: automationImage },
-  { title: "Digital Brand Platform", cat: "Development", result: "A fast, polished online presence designed to scale.", img: heroImage },
+  { title: "Digital Brand Platform", cat: "Development", result: "A fast, polished online presence designed to scale.", img: webDesignImage },
 ];
 
 function Home() {
@@ -131,7 +133,7 @@ function Home() {
               <Reveal key={project.title} delay={i * 0.06}>
                 <Link to="/portfolio" className="group block overflow-hidden rounded-lg border border-border bg-card">
                   <div className="aspect-[4/3] overflow-hidden">
-                    <img src={project.img} alt={`${project.title} project by Daniel Tech`} width={project.img === heroImage ? 1920 : 1408} height={project.img === heroImage ? 1088 : 1008} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                    <img src={project.img} alt={`${project.title} project by Daniel Tech`} width={1408} height={1008} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
                   </div>
                   <div className="p-5">
                     <div className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">{project.cat}</div>
@@ -209,8 +211,8 @@ function Home() {
         </Reveal>
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {[
-            { name: "Sarah Mensah", loc: "Accra, Ghana", quote: "Danny rebuilt our Odoo workflow and launched our Framer site in three weeks. Sales doubled the next quarter." },
-            { name: "Marco Reyes", loc: "Madrid, Spain", quote: "The AI assistant Danny built now handles 70% of our support tickets. Honestly best money we've spent this year." },
+            { name: "Sarah Mensah", loc: "Accra, Ghana", quote: "Daniel Tech rebuilt our Odoo workflow and launched our Framer site in three weeks. Sales doubled the next quarter." },
+            { name: "Marco Reyes", loc: "Madrid, Spain", quote: "The AI assistant Daniel Tech built now handles 70% of our support tickets. Honestly best money we've spent this year." },
           ].map((t, i) => (
             <Reveal key={t.name} delay={i * 0.1}>
               <div className="glass card-hover p-8">
