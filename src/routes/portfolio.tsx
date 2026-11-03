@@ -90,9 +90,9 @@ function Portfolio() {
                 <div className="p-6">
                   <h3 className="font-display text-xl font-bold">{p.title}</h3>
                   <p className="mt-2 text-sm text-muted-foreground">{p.desc}</p>
-                  <a href="#" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#4F8EF7] hover:gap-2.5 transition-all">
-                    View Project <ArrowRight size={14} />
-                  </a>
+                  <Link to="/contact" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#4F8EF7] hover:gap-2.5 transition-all">
+                    Start a Project Like This <ArrowRight size={14} />
+                  </Link>
                 </div>
               </div>
             </Reveal>

@@ -132,7 +132,7 @@ function Footer() {
           <h4 className="text-sm font-semibold uppercase tracking-wider text-[#4F8EF7]">Contact</h4>
           <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
             <li><a href="mailto:danielagency528@gmail.com" className="hover:text-foreground">danielagency528@gmail.com</a></li>
-            <li><a href="https://www.fiverr.com/sellers/danielgabriel0" target="_blank" rel="noreferrer" className="hover:text-foreground">Fiverr · danielgabriel0</a></li>
+            <li><a href="https://www.fiverr.com/s/RVrrVG8" target="_blank" rel="noreferrer" className="hover:text-foreground">Fiverr · Hire Us</a></li>
           </ul>
         </div>
       </div>
