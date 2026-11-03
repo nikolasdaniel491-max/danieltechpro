@@ -20,7 +20,7 @@ function reply(q: string): string {
     return "Our projects start from $200 depending on scope. Contact us for a custom quote!";
   }
   if (s.includes("start") || s.includes("contact") || s.includes("reach") || s.includes("hire")) {
-    return "You can reach Daniel Tech at danielagency528@gmail.com or visit our Contact page. You can also find us on Fiverr: fiverr.com/sellers/danielgabriel0";
+    return "You can reach Daniel Tech at danielagency528@gmail.com, on our Contact page, or hire us on Fiverr: https://www.fiverr.com/s/RVrrVG8";
   }
   if (s.includes("experience") || s.includes("about") || s.includes("who")) {
     return "Daniel Gabriel is a digital creator with 3+ years of experience in Odoo development, Framer web design, Google Merchant Center, and AI automation — helping businesses build modern, high-converting digital systems.";

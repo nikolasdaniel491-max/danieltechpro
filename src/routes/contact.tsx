@@ -48,7 +48,7 @@ function Contact() {
             </a>
 
             <a
-              href="https://www.fiverr.com/sellers/danielgabriel0"
+              href="https://www.fiverr.com/s/RVrrVG8"
               target="_blank"
               rel="noreferrer"
               className="glass card-hover flex items-start gap-4 p-6"
@@ -59,9 +59,9 @@ function Contact() {
               <div className="min-w-0 flex-1">
                 <div className="text-xs uppercase tracking-wider text-muted-foreground">Fiverr</div>
                 <div className="mt-1 flex items-center gap-1.5 font-medium text-foreground">
-                  danielgabriel0 <ExternalLink size={14} className="text-muted-foreground" />
+                  Hire us on Fiverr <ExternalLink size={14} className="text-muted-foreground" />
                 </div>
-                <div className="mt-1 text-xs text-muted-foreground">Hire on the Fiverr marketplace</div>
+                <div className="mt-1 text-xs text-muted-foreground">Secure ordering with buyer protection</div>
               </div>
             </a>
 

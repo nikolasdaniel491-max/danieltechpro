@@ -10,7 +10,7 @@ import automationImage from "@/assets/project-automation.jpg";
 import webDesignImage from "@/assets/project-web-design.jpg";
 import merchantImage from "@/assets/project-merchant.jpg";
 
-const FIVERR_URL = "https://www.fiverr.com/sellers/danielgabriel0";
+const FIVERR_URL = "https://www.fiverr.com/s/RVrrVG8";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -237,42 +237,70 @@ function Home() {
       <section className="mx-auto max-w-6xl px-6 py-20">
         <Reveal>
           <div className="glass relative overflow-hidden p-8 md:p-12">
-            <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#1dbf73]/20 blur-3xl" />
-            <div className="grid items-center gap-10 md:grid-cols-[1.4fr_1fr]">
+            <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#1dbf73]/10 blur-3xl" />
+            <div className="absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-[#1dbf73]/5 blur-3xl" />
+            <div className="relative grid items-center gap-12 md:grid-cols-[1.5fr_1fr]">
               <div>
-                <span className="inline-flex items-center gap-2 rounded-full bg-[#1dbf73]/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#1dbf73]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#1dbf73] blink-dot" /> Top-Rated Seller
-                </span>
-                <h2 className="mt-4 font-display text-3xl font-bold md:text-5xl">
-                  Hire Us on <span className="text-[#1dbf73]">Fiverr</span>
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[#1dbf73]/30 bg-[#1dbf73]/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#1dbf73]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#1dbf73]" /> Verified Seller
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+                    <Star size={14} className="text-yellow-300" fill="currentColor" /> 5.0 average rating
+                  </span>
+                </div>
+                <h2 className="mt-5 font-display text-3xl font-bold md:text-5xl">
+                  Work With Us Through <span className="text-[#1dbf73]">Fiverr</span>
                 </h2>
-                <p className="mt-4 max-w-xl text-muted-foreground">
-                  Prefer the safety of the Fiverr marketplace? Browse our gigs, read real reviews,
-                  and order securely with buyer protection — same team, same quality.
+                <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">
+                  Every engagement is delivered through Fiverr's marketplace — with clear milestones,
+                  protected payments, and a documented track record of on-time delivery. Browse the
+                  profile to see available packages, client reviews, and response times before you commit.
                 </p>
-                <ul className="mt-6 grid gap-2 text-sm md:grid-cols-2">
-                  {["Buyer-protected payments", "5★ verified reviews", "Fast 24h response", "30+ delivered orders"].map((b) => (
-                    <li key={b} className="flex items-center gap-2">
-                      <CheckCircle2 size={16} className="text-[#1dbf73]" /> {b}
+                <ul className="mt-8 grid gap-x-8 gap-y-3 text-sm md:grid-cols-2">
+                  {[
+                    "Escrow-protected payments on every order",
+                    "Transparent pricing and defined scope",
+                    "Verified client reviews on every gig",
+                    "Average response time under 1 hour",
+                  ].map((b) => (
+                    <li key={b} className="flex items-center gap-2.5 text-foreground/85">
+                      <CheckCircle2 size={16} className="shrink-0 text-[#1dbf73]" /> {b}
                     </li>
                   ))}
                 </ul>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <a href={FIVERR_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#1dbf73] px-6 py-3 text-sm font-semibold text-white shadow-[0_0_30px_rgba(29,191,115,0.45)] transition hover:scale-[1.03]">
-                    Visit Our Fiverr Profile <ExternalLink size={16} />
+                <div className="mt-9 flex flex-wrap items-center gap-4">
+                  <a href={FIVERR_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg bg-[#1dbf73] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_10px_40px_-10px_rgba(29,191,115,0.7)] transition hover:bg-[#19aa66]">
+                    View Profile & Reviews <ExternalLink size={16} />
                   </a>
-                  <Link to="/portfolio" className="btn-ghost">View Our Work <ArrowRight size={16} /></Link>
+                  <Link to="/contact" className="text-sm font-semibold text-foreground/80 underline-offset-4 hover:text-foreground hover:underline">
+                    Or request a custom quote →
+                  </Link>
                 </div>
               </div>
               <div className="relative">
-                <div className="glass rounded-2xl p-6 text-center">
-                  <div className="mx-auto grid h-20 w-20 place-items-center rounded-2xl bg-[#1dbf73] text-3xl font-bold text-white shadow-[0_0_40px_rgba(29,191,115,0.5)]">fi</div>
-                  <div className="mt-4 font-display text-xl font-bold">danielgabriel0</div>
-                  <div className="mt-1 text-xs uppercase tracking-wider text-muted-foreground">Fiverr Seller</div>
-                  <div className="mt-4 flex justify-center gap-1 text-yellow-300">
-                    {Array.from({ length: 5 }).map((_, k) => <Star key={k} size={16} fill="currentColor" />)}
+                <div className="rounded-2xl border border-white/10 bg-[rgba(5,17,39,0.7)] p-7 text-center shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)]">
+                  <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-[#1dbf73] text-2xl font-bold text-white shadow-[0_0_40px_rgba(29,191,115,0.45)]">fi</div>
+                  <div className="mt-5 font-display text-lg font-bold">Daniel Tech</div>
+                  <div className="mt-1 text-xs uppercase tracking-[0.2em] text-muted-foreground">On Fiverr</div>
+                  <div className="mt-6 grid grid-cols-3 divide-x divide-white/10 border-y border-white/10 py-4">
+                    {[
+                      ["5.0", "Rating"],
+                      ["30+", "Orders"],
+                      ["24h", "Reply"],
+                    ].map(([v, l]) => (
+                      <div key={l} className="px-1">
+                        <div className="font-display text-xl font-bold text-[#1dbf73]">{v}</div>
+                        <div className="mt-1 text-[11px] uppercase tracking-wider text-muted-foreground">{l}</div>
+                      </div>
+                    ))}
                   </div>
-                  <p className="mt-2 text-xs text-muted-foreground">5.0 · Trusted worldwide</p>
+                  <div className="mt-5 flex justify-center gap-1 text-yellow-300">
+                    {Array.from({ length: 5 }).map((_, k) => <Star key={k} size={15} fill="currentColor" />)}
+                  </div>
+                  <a href={FIVERR_URL} target="_blank" rel="noreferrer" className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[#1dbf73]/40 px-4 py-2.5 text-sm font-semibold text-[#1dbf73] transition hover:bg-[#1dbf73]/10">
+                    Open Fiverr <ExternalLink size={14} />
+                  </a>
                 </div>
               </div>
             </div>
