@@ -1,6 +1,8 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { MessageCircle, X, Send } from "lucide-react";
+import { MessageCircle, X, Send, ArrowUpRight } from "lucide-react";
+
+const WHATSAPP_URL = "https://wa.me/447848841242";
 
 type Msg = { from: "bot" | "user"; text: string };
 
@@ -8,33 +10,36 @@ const QUICK = [
   "What services do you offer?",
   "How do I get started?",
   "What's your pricing?",
-  "Contact Daniel Tech",
+  "Contact Danny Solution",
 ];
 
 function reply(q: string): string {
   const s = q.toLowerCase();
+  if (s.includes("redesign")) {
+    return "Website redesigns turn slow, outdated sites into clearer, faster customer journeys in 2–4 weeks. Start with a free redesign audit.";
+  }
   if (s.includes("service")) {
-    return "We offer: 🌐 Web Design & Development, ⚙️ Odoo ERP Development, 🤖 AI Automation & Agents, 🛒 eCommerce & Google Merchant, 🎨 Framer & No-Code Design, and 📈 Digital Growth Strategy.";
+    return "Danny Solution offers website design and redesign, Odoo ERP development, AI automation, eCommerce, Framer and no-code design, and digital growth strategy.";
   }
   if (s.includes("pricing") || s.includes("price") || s.includes("cost") || s.includes("budget")) {
-    return "Our projects start from $200 depending on scope. Contact us for a custom quote!";
+    return "Pricing depends on the work involved. Send your project brief and Nikolas Daniel will reply within 24 hours.";
   }
   if (s.includes("start") || s.includes("contact") || s.includes("reach") || s.includes("hire")) {
-    return "You can reach Daniel Tech at danielagency528@gmail.com, on our Contact page, or hire us on Fiverr: https://www.fiverr.com/s/RVrrVG8";
+    return "WhatsApp Nikolas Daniel on +44 7848 841242 or send your details using the Contact form.";
   }
   if (s.includes("experience") || s.includes("about") || s.includes("who")) {
-    return "Daniel Gabriel is a digital creator with 3+ years of experience in Odoo development, Framer web design, Google Merchant Center, and AI automation — helping businesses build modern, high-converting digital systems.";
+    return "Nikolas Daniel is a digital creator focused on website redesign, Odoo development, eCommerce, and AI automation for growing businesses.";
   }
   if (s.includes("platform") || s.includes("tools")) {
     return "We work with Shopify, Wix, Odoo, Framer, WordPress, Webflow, Squarespace, and Joomla.";
   }
-  return "Great question! I'd recommend dropping us a note via the Contact page — Daniel Tech usually replies within 24 hours.";
+  return "Great question! Contact Danny Solution using the form or WhatsApp. Nikolas Daniel replies within 24 hours.";
 }
 
 export default function Chatbot() {
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([
-    { from: "bot", text: "👋 Hi there! I'm the Daniel Tech AI assistant. I can help you learn about our services, pricing, or how to get started. What can I help you with today?" },
+    { from: "bot", text: "👋 Hi there! I'm the Danny Solution assistant. I can help with website redesigns, services, or getting started. What can I help you with today?" },
   ]);
   const [input, setInput] = useState("");
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -70,13 +75,13 @@ export default function Chatbot() {
                 </div>
                 <div>
                   <div className="flex items-center gap-2 text-sm font-semibold">
-                    Daniel Tech Assistant
+                    Danny Solution Assistant
                     <span className="h-2 w-2 rounded-full bg-green-500 blink-dot" />
                   </div>
                   <div className="text-xs text-muted-foreground">Ask me anything about our services!</div>
                 </div>
               </div>
-              <button onClick={() => setOpen(false)} className="rounded-md p-1 text-muted-foreground hover:text-foreground">
+              <button aria-label="Close chat" onClick={() => setOpen(false)} className="rounded-md p-1 text-muted-foreground hover:text-foreground">
                 <X size={18} />
               </button>
             </div>
@@ -92,6 +97,11 @@ export default function Chatbot() {
                     }`}
                   >
                     {m.text}
+                    {m.from === "bot" && m.text.includes("+44 7848 841242") && (
+                      <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 font-semibold text-primary underline underline-offset-4">
+                        Message on WhatsApp <ArrowUpRight size={14} />
+                      </a>
+                    )}
                   </div>
                 </div>
               ))}
@@ -131,7 +141,7 @@ export default function Chatbot() {
       <button
         onClick={() => setOpen((v) => !v)}
         aria-label="Open chat"
-        title="Chat with Daniel Tech"
+        title="Chat with Danny Solution"
         className="group fixed bottom-6 right-6 z-50 grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-[#4F8EF7] to-[#6C63FF] text-white shadow-[0_0_30px_rgba(79,142,247,0.6)] hover:scale-105 transition-transform"
       >
         <MessageCircle size={22} />

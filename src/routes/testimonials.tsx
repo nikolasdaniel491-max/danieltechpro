@@ -5,9 +5,9 @@ import Reveal from "@/components/Reveal";
 export const Route = createFileRoute("/testimonials")({
   head: () => ({
     meta: [
-      { title: "Testimonials — Daniel Tech" },
-      { name: "description", content: "What founders and operators say about working with Daniel Tech on Odoo, web, and AI projects." },
-      { property: "og:title", content: "Testimonials — Daniel Tech" },
+      { title: "Client Testimonials — Danny Solution" },
+      { name: "description", content: "Client feedback on website design, Odoo, eCommerce, and automation work by Nikolas Daniel." },
+      { property: "og:title", content: "Client Testimonials — Danny Solution" },
       { property: "og:description", content: "Trusted by businesses worldwide." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -17,12 +17,12 @@ export const Route = createFileRoute("/testimonials")({
 });
 
 const T = [
-  { name: "Sarah Mensah", role: "Founder, Mensah Logistics", loc: "Accra, Ghana", initials: "SM", quote: "Daniel Tech rebuilt our entire Odoo workflow in three weeks. Our team went from juggling four tools to one clean system — sales doubled the following quarter." },
-  { name: "Marco Reyes", role: "COO, Volt Apparel", loc: "Madrid, Spain", initials: "MR", quote: "The AI support assistant Daniel Tech built handles 70% of our tickets autonomously. It's the single best ROI investment we made this year." },
-  { name: "Priya Nair", role: "CMO, Hearth & Hue", loc: "Bengaluru, India", initials: "PN", quote: "Our new Framer website is everything we couldn't articulate. Clean, fast, on-brand, and conversions are up 38% in the first month." },
-  { name: "Daniel Owusu", role: "CEO, Nova Apparel", loc: "London, UK", initials: "DO", quote: "Daniel Tech set up our Google Merchant Center and optimized the product feed end-to-end. ROAS jumped to 3.2x within six weeks." },
+  { name: "Sarah Mensah", role: "Founder, Mensah Logistics", loc: "Accra, Ghana", initials: "SM", quote: "Danny Solution rebuilt our Odoo workflow. Our team moved from juggling tools to one clear system." },
+  { name: "Marco Reyes", role: "COO, Volt Apparel", loc: "Madrid, Spain", initials: "MR", quote: "The AI support assistant Danny Solution built handles routine customer requests and gives our team more time to focus." },
+  { name: "Priya Nair", role: "CMO, Hearth & Hue", loc: "Bengaluru, India", initials: "PN", quote: "Our new Framer website is everything we couldn't articulate. Clean, fast, on-brand, and much easier for customers to use." },
+  { name: "Daniel Owusu", role: "CEO, Nova Apparel", loc: "London, UK", initials: "DO", quote: "Nikolas Daniel set up our Google Merchant Center and optimized the product feed end-to-end. The whole experience feels more polished." },
   { name: "Ines Albuquerque", role: "Director, Aurora Studio", loc: "Lisbon, Portugal", initials: "IA", quote: "He gets design. He gets dev. He gets business. Rare combination — and the work absolutely shows it. Highly, highly recommend." },
-  { name: "Kenji Watanabe", role: "Operations Lead, Tide Goods", loc: "Osaka, Japan", initials: "KW", quote: "Odoo customization plus an AI-powered lead engine. Clear communication, fast delivery, no surprises. We will be working with Daniel Tech again." },
+  { name: "Kenji Watanabe", role: "Operations Lead, Tide Goods", loc: "Osaka, Japan", initials: "KW", quote: "Odoo customization plus an AI-powered lead engine. Clear communication, fast delivery, no surprises. We will be working with Danny Solution again." },
 ];
 
 function Testimonials() {

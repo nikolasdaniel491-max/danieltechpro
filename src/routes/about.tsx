@@ -6,10 +6,10 @@ import PlatformMarquee from "@/components/PlatformMarquee";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About — Daniel Tech" },
-      { name: "description", content: "Meet Daniel Gabriel — a digital creator with 3+ years building Odoo, Framer, and AI-powered systems for businesses worldwide." },
-      { property: "og:title", content: "About — Daniel Tech" },
-      { property: "og:description", content: "Meet Daniel Gabriel — Odoo, Framer, and AI automation expert." },
+      { title: "About Nikolas Daniel — Danny Solution" },
+      { name: "description", content: "Meet Nikolas Daniel, the website redesign and digital development creator behind Danny Solution." },
+      { property: "og:title", content: "About Nikolas Daniel — Danny Solution" },
+      { property: "og:description", content: "Website redesign and digital development by Nikolas Daniel." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -32,7 +32,7 @@ function About() {
         <Reveal>
           <h1 className="font-display text-4xl font-bold md:text-6xl">
             About <span className="relative inline-block">
-              Daniel Tech
+              Danny Solution
               <span className="absolute -bottom-2 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-[#4F8EF7] to-transparent shadow-[0_0_16px_#4F8EF7]" />
             </span>
           </h1>
@@ -45,11 +45,11 @@ function About() {
             <div className="relative">
               <div className="absolute -inset-2 rounded-full bg-gradient-to-br from-[#4F8EF7] to-[#6C63FF] opacity-60 blur-xl" />
               <div className="relative grid h-52 w-52 place-items-center rounded-full border-2 border-[#4F8EF7] bg-[#0B1027] font-display text-6xl font-bold text-[#4F8EF7]">
-                DG
+                ND
               </div>
             </div>
             <div className="mt-6 text-center md:text-left">
-              <div className="font-display text-2xl font-bold">Daniel Gabriel</div>
+              <div className="font-display text-2xl font-bold">Nikolas Daniel</div>
               <div className="text-sm text-muted-foreground">Digital Creator & Developer</div>
             </div>
           </div>
@@ -57,7 +57,7 @@ function About() {
         <Reveal delay={0.1}>
           <div className="space-y-5 text-base leading-relaxed text-muted-foreground md:text-lg">
             <p>
-              I'm <span className="text-[#4F8EF7] font-medium">Daniel Gabriel</span>, a digital creator with over three years of experience in
+              I'm <span className="text-[#4F8EF7] font-medium">Nikolas Daniel</span>, a digital creator focused on
               <span className="text-foreground"> Odoo development</span>, Framer web design,
               <span className="text-[#4F8EF7]"> Google Merchant Center</span>, and
               <span className="text-foreground"> AI automation solutions</span>. I help businesses build modern,
