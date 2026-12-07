@@ -184,7 +184,7 @@ const FAQS = [
   { q: "Do you offer support after launch?", a: "Yes. Post-launch support and ongoing care options can be included in the project scope." },
   { q: "Can you work with my existing team?", a: "Absolutely. We collaborate with in-house designers, developers, and marketers — and we use Slack, Notion, Linear, or whatever your team already runs on." },
   { q: "Which platforms do you build on?", a: "Web: Framer, Webflow, WordPress, Shopify, and custom builds. ERP: Odoo. AI: OpenAI, Anthropic, n8n, Make, and custom agents. We pick the right tool for your goals." },
-  { q: "Do you work with international clients?", a: "Yes — we've shipped for founders across 4 continents. All work is delivered remotely with async-friendly check-ins around your timezone." },
+  { q: "Do you work with international clients?", a: "Yes — we work with clients internationally. All work is delivered remotely with async-friendly check-ins around your timezone." },
 ];
 
 function FAQ() {
