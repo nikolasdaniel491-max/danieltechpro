@@ -6,7 +6,7 @@ import StatCounter from "@/components/StatCounter";
 import PlatformMarquee from "@/components/PlatformMarquee";
 import heroImage from "@/assets/daniel-tech-hero.jpg";
 
-const WHATSAPP_URL = "https://wa.me/447848841242";
+const WHATSAPP_URL = "https://wa.me/2349036870131";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -82,7 +82,7 @@ function Home() {
           <Reveal delay={0.4}>
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="btn-primary">
-                <MessageCircle size={16} /> WhatsApp +44 7848 841242
+                <MessageCircle size={16} /> WhatsApp +234 903 687 0131
               </a>
               <Link to="/contact" className="btn-ghost">Contact Form <ArrowRight size={16} /></Link>
               <Link to="/portfolio" className="text-sm font-semibold text-foreground/80 underline-offset-4 hover:text-foreground hover:underline">View Our Work</Link>
@@ -201,7 +201,7 @@ function Home() {
               Tell us about your project and let's turn it into reality together.
             </p>
             <div className="mt-8 flex justify-center">
-              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="btn-primary"><MessageCircle size={16} /> WhatsApp +44 7848 841242</a>
+              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="btn-primary"><MessageCircle size={16} /> WhatsApp +234 903 687 0131</a>
               <Link to="/contact" className="btn-ghost">Open Contact Form <ArrowRight size={16} /></Link>
             </div>
           </div>

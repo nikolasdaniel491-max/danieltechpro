@@ -140,7 +140,7 @@ function WebsiteRedesign() {
             </ol>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a href="https://wa.me/447848841242" target="_blank" rel="noreferrer" className="btn-primary">
+              <a href="https://wa.me/2349036870131" target="_blank" rel="noreferrer" className="btn-primary">
                 <MessageCircle size={16} /> Get a Free Redesign Audit
               </a>
               <a href="/contact#project-form" className="text-sm font-semibold text-foreground/80 underline-offset-4 hover:text-foreground hover:underline">
@@ -232,7 +232,7 @@ function FAQ() {
         })}
       </div>
       <div className="mt-12 text-center">
-          <a href="https://wa.me/447848841242" target="_blank" rel="noreferrer" className="btn-primary"><MessageCircle size={16} /> WhatsApp Nikolas Daniel</a>
+          <a href="https://wa.me/2349036870131" target="_blank" rel="noreferrer" className="btn-primary"><MessageCircle size={16} /> WhatsApp Nikolas Daniel</a>
       </div>
     </section>
   );

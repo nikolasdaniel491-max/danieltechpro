@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ArrowRight, MessageCircle } from "lucide-react";
 import Chatbot from "./Chatbot";
 
-const WHATSAPP_URL = "https://wa.me/447848841242";
+const WHATSAPP_URL = "https://wa.me/2349036870131";
 
 const NAV = [
   { to: "/", label: "Home" },
@@ -53,12 +53,12 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noreferrer"
-            aria-label="WhatsApp Danny Solution at +44 7848 841242"
+            aria-label="WhatsApp Danny Solution at +234 903 687 0131"
             className="btn-ghost shrink-0 px-3 text-sm sm:px-4"
           >
             <MessageCircle size={16} />
             <span className="hidden sm:inline">WhatsApp</span>
-            <span className="hidden lg:inline">+44 7848 841242</span>
+            <span className="hidden lg:inline">+234 903 687 0131</span>
           </a>
 
           <button
@@ -136,7 +136,7 @@ function Footer() {
         <div>
           <h4 className="text-sm font-semibold uppercase tracking-wider text-[#4F8EF7]">Contact</h4>
           <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-            <li><a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="hover:text-foreground">WhatsApp · +44 7848 841242</a></li>
+            <li><a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="hover:text-foreground">WhatsApp · +234 903 687 0131</a></li>
             <li><Link to="/contact" className="hover:text-foreground">Project enquiry form</Link></li>
           </ul>
         </div>

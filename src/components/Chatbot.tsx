@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MessageCircle, X, Send, ArrowUpRight } from "lucide-react";
 
-const WHATSAPP_URL = "https://wa.me/447848841242";
+const WHATSAPP_URL = "https://wa.me/2349036870131";
 
 type Msg = { from: "bot" | "user"; text: string };
 
@@ -25,7 +25,7 @@ function reply(q: string): string {
     return "Pricing depends on the work involved. Send your project brief and Nikolas Daniel will reply within 24 hours.";
   }
   if (s.includes("start") || s.includes("contact") || s.includes("reach") || s.includes("hire")) {
-    return "WhatsApp Nikolas Daniel on +44 7848 841242 or send your details using the Contact form.";
+    return "WhatsApp Nikolas Daniel on +234 903 687 0131 or send your details using the Contact form.";
   }
   if (s.includes("experience") || s.includes("about") || s.includes("who")) {
     return "Nikolas Daniel is a digital creator focused on website redesign, Odoo development, eCommerce, and AI automation for growing businesses.";
@@ -97,7 +97,7 @@ export default function Chatbot() {
                     }`}
                   >
                     {m.text}
-                    {m.from === "bot" && m.text.includes("+44 7848 841242") && (
+                    {m.from === "bot" && m.text.includes("+234 903 687 0131") && (
                       <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 font-semibold text-primary underline underline-offset-4">
                         Message on WhatsApp <ArrowUpRight size={14} />
                       </a>

@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import Reveal from "@/components/Reveal";
 
-const WHATSAPP_URL = "https://wa.me/447848841242";
+const WHATSAPP_URL = "https://wa.me/2349036870131";
 
 export const Route = createFileRoute("/portfolio")({
   head: () => ({
@@ -49,7 +49,7 @@ function Portfolio() {
           <h2 className="font-display text-3xl font-bold md:text-4xl">Want your website to work harder?</h2>
           <p className="mx-auto mt-4 max-w-xl text-muted-foreground">Get a free redesign audit from Nikolas Daniel.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="btn-primary"><MessageCircle size={16} /> WhatsApp +44 7848 841242</a>
+            <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="btn-primary"><MessageCircle size={16} /> WhatsApp +234 903 687 0131</a>
             <Link to="/contact" className="btn-ghost">Contact Form <ArrowRight size={16} /></Link>
           </div>
         </Reveal>
