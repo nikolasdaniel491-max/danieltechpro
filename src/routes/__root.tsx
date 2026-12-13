@@ -60,13 +60,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Danny Solution — Website Redesign & Digital Development" },
+      { title: "Daniel Digital Studio — Website Redesign & Digital Development" },
       { name: "description", content: "Website redesigns and digital development by Nikolas Daniel. WhatsApp +234 903 687 0131." },
-      { property: "og:title", content: "Danny Solution — Website Redesign & Digital Development" },
+      { property: "og:title", content: "Daniel Digital Studio — Website Redesign & Digital Development" },
       { property: "og:description", content: "Website redesigns and digital development by Nikolas Daniel. WhatsApp +234 903 687 0131." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Danny Solution — Website Redesign & Digital Development" },
+      { name: "twitter:title", content: "Daniel Digital Studio — Website Redesign & Digital Development" },
       { name: "twitter:description", content: "Website redesigns and digital development by Nikolas Daniel. WhatsApp +234 903 687 0131." },
     ],
     links: [
