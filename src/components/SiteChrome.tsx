@@ -35,9 +35,9 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
           <Link to="/" className="group flex items-center gap-2.5">
-            <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-lg border border-primary/30 bg-surface font-display text-sm font-bold text-primary">DS</span>
+            <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-lg border border-primary/30 bg-surface font-display text-sm font-bold text-primary">DD</span>
             <span className="font-display text-lg font-bold tracking-tight">
-              Danny <span className="text-primary">Solution</span>
+              Daniel Digital <span className="text-primary"> Studio</span>
             </span>
           </Link>
 
@@ -53,7 +53,7 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noreferrer"
-            aria-label="WhatsApp Danny Solution at +234 903 687 0131"
+            aria-label="WhatsApp Daniel Digital Studio at +234 903 687 0131"
             className="btn-ghost shrink-0 px-3 text-sm sm:px-4"
           >
             <MessageCircle size={16} />
@@ -118,8 +118,8 @@ function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-3">
         <div>
           <div className="flex items-center gap-2.5">
-            <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-lg border border-primary/30 bg-surface font-display text-sm font-bold text-primary">DS</span>
-            <span className="font-display text-lg font-bold">Danny Solution</span>
+            <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-lg border border-primary/30 bg-surface font-display text-sm font-bold text-primary">DD</span>
+            <span className="font-display text-lg font-bold">Daniel Digital Studio</span>
           </div>
           <p className="mt-4 max-w-sm text-sm text-muted-foreground">
             Clear, fast websites and digital systems designed to help businesses grow.
@@ -142,7 +142,7 @@ function Footer() {
         </div>
       </div>
       <div className="border-t border-white/5 py-6 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} Danny Solution. 50+ projects delivered · 30+ happy clients · replies within 24 hours.
+        © {new Date().getFullYear()} Daniel Digital Studio. Now Booking December Projects.
       </div>
     </footer>
   );
