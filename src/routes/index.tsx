@@ -11,7 +11,7 @@ import {
   TrendingUp,
   Wrench,
 } from "lucide-react";
-import { Reveal } from "@/components/Reveal";
+import Reveal from "@/components/Reveal";
 
 const WHATSAPP_URL =
   "https://wa.me/2349036870131?text=Hi%20Nikolas%2C%20I%27d%20like%20a%20free%20website%20audit.";
@@ -146,7 +146,7 @@ function HomePage() {
         </Reveal>
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service, index) => (
-            <Reveal key={service.title} delay={index * 70}>
+            <Reveal key={service.title} delay={index * 0.07}>
               <article className="glass card-hover h-full rounded-3xl p-7">
                 <service.icon className="h-7 w-7 text-primary" />
                 <h3 className="mt-5 font-display text-2xl font-semibold">
@@ -158,7 +158,7 @@ function HomePage() {
               </article>
             </Reveal>
           ))}
-          <Reveal delay={350}>
+          <Reveal delay={0.35}>
             <article className="glass card-hover flex h-full flex-col justify-between rounded-3xl p-7">
               <div>
                 <h3 className="font-display text-2xl font-semibold">
@@ -195,7 +195,7 @@ function HomePage() {
         </Reveal>
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           {steps.map((step, index) => (
-            <Reveal key={step.title} delay={index * 70}>
+            <Reveal key={step.title} delay={index * 0.07}>
               <article className="glass card-hover h-full rounded-3xl p-7">
                 <step.icon className="h-7 w-7 text-primary" />
                 <h3 className="mt-5 font-display text-2xl font-semibold">
