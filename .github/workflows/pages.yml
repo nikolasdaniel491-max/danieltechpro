@@ -1,0 +1,94 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Build
+        run: bun run build
+      - name: Prepare static site
+        run: |
+          set -e
+          echo "Build output:"
+          find dist -maxdepth 3 -type f | sort | head -n 200
+          mkdir -p _site
+          if [ -d dist/client ]; then
+            cp -a dist/client/. _site/
+          else
+            cp -a dist/. _site/
+          fi
+          if [ ! -f _site/index.html ] && [ -f _site/_shell.html ]; then
+            cp _site/_shell.html _site/index.html
+          fi
+          if [ ! -f _site/index.html ]; then
+            echo "No static index.html in build output; prerendering routes from the preview server"
+            bun run preview -- --port 4173 --host 127.0.0.1 > preview.log 2>&1 &
+            echo $! > preview.pid
+            for i in $(seq 1 30); do
+              if curl -fsS http://127.0.0.1:4173/about -o /tmp/probe.html; then break; fi
+              sleep 2
+            done
+            cat preview.log || true
+            for route in "" about services portfolio testimonials contact; do
+              if [ -z "$route" ]; then
+                out=_site/index.html
+                url=http://127.0.0.1:4173/
+              else
+                mkdir -p "_site/$route"
+                out="_site/$route/index.html"
+                url="http://127.0.0.1:4173/$route"
+              fi
+              curl -sS "$url" -o "$out" || true
+              echo "$url -> $out"
+              grep -o "<title>[^<]*</title>" "$out" | head -n 1 || true
+            done
+            kill "$(cat preview.pid)" || true
+          fi
+          if [ -f _site/index.html ]; then
+            cp _site/index.html _site/404.html
+          fi
+          echo "danieldigitalstudio.is-a.dev" > _site/CNAME
+          ls -la _site
+          test -f _site/index.html
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
