@@ -36,7 +36,7 @@ jobs:
         run: |
           set -e
           echo "Build output:"
-          find .output dist -maxdepth 3 -type f 2>/dev/null | sort | head -n 200 || true
+          find .output dist -maxdepth 3 -type f 2>/dev/null | sort | head -n 100 || true
           mkdir -p _site
           if [ -d .output/public ]; then
             cp -a .output/public/. _site/
@@ -48,41 +48,27 @@ jobs:
           if [ ! -f _site/index.html ] && [ -f _site/_shell.html ]; then
             cp _site/_shell.html _site/index.html
           fi
-          if [ ! -f _site/index.html ]; then
-            echo "No static index.html in build output; prerendering routes from a local server"
-            bun run preview -- --port 4173 --host 127.0.0.1 > preview.log 2>&1 &
-            echo $! > preview.pid
-            probe_ok=0
-            for i in $(seq 1 20); do
-              if curl -fsS http://127.0.0.1:4173/about -o /tmp/probe.html; then probe_ok=1; break; fi
-              sleep 2
-            done
-            cat preview.log || true
-            if [ "$probe_ok" != "1" ] && [ -d .output/server ]; then
-              echo "Preview server did not respond; trying Wrangler"
-              kill "$(cat preview.pid)" || true
-              (cd .output/server && bunx wrangler@latest dev --port 4173 --ip 127.0.0.1 > ../../preview.log 2>&1) & &
-              echo $! > preview.pid
-              for i in $(seq 1 30); do
-                if curl -fsS http://127.0.0.1:4173/about -o /tmp/probe.html; then probe_ok=1; break; fi
-                sleep 2
-              done
-              cat preview.log || true
-            fi
-            for route in "" about services portfolio testimonials contact; do
-              if [ -z "$route" ]; then
-                out=_site/index.html
-                url=http://127.0.0.1:4173/
-              else
-                mkdir -p "_site/$route"
-                out="_site/$route/index.html"
-                url="http://127.0.0.1:4173/$route"
-              fi
-              curl -sS "$url" -o "$out" || true
-              echo "$url -> $out"
-              grep -o "<title>[^<]*</title>" "$out" | head -n 1 || true
-            done
-            kill "$(cat preview.pid)" || true
+          if [ ! -f _site/index.html ] && [ -f .output/server/index.mjs ]; then
+            echo "Prerendering routes with the built server handler"
+            cat > prerender.mjs <<'EOF'
+          import { mkdir, writeFile } from 'node:fs/promises';
+          import handler from './.output/server/index.mjs';
+          console.log('handler keys', Object.keys(handler || {}));
+          const fetchFn = handler.fetch ? handler.fetch.bind(handler) : null;
+          if (!fetchFn) throw new Error('No fetch handler exported by .output/server/index.mjs');
+          const routes = ['', 'about', 'services', 'portfolio', 'testimonials', 'contact'];
+          for (const route of routes) {
+            const url = 'http://localhost/' + route;
+            const res = await fetchFn(new Request(url), {}, { waitUntil() {}, passThroughOnException() {} });
+            const html = await res.text();
+            const title = (html.match(/<title>[^<]*<\/title>/) || [''])[0];
+            console.log(url, res.status, html.length, title);
+            const dir = route ? '_site/' + route : '_site';
+            await mkdir(dir, { recursive: true });
+            await writeFile(dir + '/index.html', html);
+          }
+          EOF
+            node prerender.mjs
           fi
           if [ -f _site/index.html ] && [ ! -f _site/404.html ]; then
             cp _site/index.html _site/404.html
