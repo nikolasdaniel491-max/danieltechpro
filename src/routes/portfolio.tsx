@@ -7,9 +7,9 @@ const WHATSAPP_URL = "https://wa.me/2349036870131";
 export const Route = createFileRoute("/portfolio")({
   head: () => ({
     meta: [
-      { title: "Website Redesign Case Studies — Danny Solution" },
+      { title: "Website Redesign Case Studies — Daniel Digital Studio" },
       { name: "description", content: "Verified website redesign case studies by Nikolas Daniel, with before-and-after work and measured outcomes." },
-      { property: "og:title", content: "Website Redesign Case Studies — Danny Solution" },
+      { property: "og:title", content: "Website Redesign Case Studies — Daniel Digital Studio" },
       { property: "og:description", content: "Website redesign work by Nikolas Daniel, shown with real project evidence." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -23,7 +23,7 @@ function Portfolio() {
     <div>
       <section className="px-6 pb-12 pt-16 text-center">
         <Reveal>
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">Danny Solution · Nikolas Daniel</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">Daniel Digital Studio · Nikolas Daniel</p>
           <h1 className="mx-auto mt-4 max-w-4xl font-display text-4xl font-bold md:text-6xl">Website Redesign Case Studies</h1>
           <p className="mx-auto mt-6 max-w-2xl text-muted-foreground">
             Real redesigns, shown with the original site, the finished work, and a measured result.
