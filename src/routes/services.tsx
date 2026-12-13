@@ -7,9 +7,9 @@ import Reveal from "@/components/Reveal";
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Website Redesign & Services — Danny Solution" },
+      { title: "Website Redesign & Services — Daniel Digital Studio" },
       { name: "description", content: "Website redesigns that turn visitors into customers, alongside web development, Odoo, AI automation, and eCommerce services." },
-      { property: "og:title", content: "Website Redesign & Services — Danny Solution" },
+      { property: "og:title", content: "Website Redesign & Services — Daniel Digital Studio" },
       { property: "og:description", content: "Website redesigns that turn visitors into customers, built by Nikolas Daniel." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
