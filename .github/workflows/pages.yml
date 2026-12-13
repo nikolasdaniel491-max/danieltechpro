@@ -31,8 +31,6 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
       - name: Build
-        env:
-          NITRO_PRESET: github_pages
         run: bun run build
       - name: Prepare static site
         run: |
@@ -51,14 +49,26 @@ jobs:
             cp _site/_shell.html _site/index.html
           fi
           if [ ! -f _site/index.html ]; then
-            echo "No static index.html in build output; prerendering routes from the preview server"
+            echo "No static index.html in build output; prerendering routes from a local server"
             bun run preview -- --port 4173 --host 127.0.0.1 > preview.log 2>&1 &
             echo $! > preview.pid
-            for i in $(seq 1 30); do
-              if curl -fsS http://127.0.0.1:4173/about -o /tmp/probe.html; then break; fi
+            probe_ok=0
+            for i in $(seq 1 20); do
+              if curl -fsS http://127.0.0.1:4173/about -o /tmp/probe.html; then probe_ok=1; break; fi
               sleep 2
             done
             cat preview.log || true
+            if [ "$probe_ok" != "1" ] && [ -d .output/server ]; then
+              echo "Preview server did not respond; trying Wrangler"
+              kill "$(cat preview.pid)" || true
+              (cd .output/server && bunx wrangler@latest dev --port 4173 --ip 127.0.0.1 > ../../preview.log 2>&1) & &
+              echo $! > preview.pid
+              for i in $(seq 1 30); do
+                if curl -fsS http://127.0.0.1:4173/about -o /tmp/probe.html; then probe_ok=1; break; fi
+                sleep 2
+              done
+              cat preview.log || true
+            fi
             for route in "" about services portfolio testimonials contact; do
               if [ -z "$route" ]; then
                 out=_site/index.html
