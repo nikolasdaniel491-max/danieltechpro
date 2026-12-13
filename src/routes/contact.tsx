@@ -7,9 +7,9 @@ const WHATSAPP_URL = "https://wa.me/2349036870131";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact Nikolas Daniel — Danny Solution" },
-      { name: "description", content: "Contact Nikolas Daniel at Danny Solution on WhatsApp or through the project enquiry form. Replies within 24 hours." },
-      { property: "og:title", content: "Contact Nikolas Daniel — Danny Solution" },
+      { title: "Contact Nikolas Daniel — Daniel Digital Studio" },
+      { name: "description", content: "Contact Nikolas Daniel at Daniel Digital Studio on WhatsApp or through the project enquiry form. Replies within 24 hours." },
+      { property: "og:title", content: "Contact Nikolas Daniel — Daniel Digital Studio" },
       { property: "og:description", content: "Start a website redesign or project enquiry with Nikolas Daniel." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -27,7 +27,7 @@ function Contact() {
             Let's Work <span className="text-[#4F8EF7] text-glow">Together</span>
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-muted-foreground">
-            Contact Nikolas Daniel at Danny Solution. Replies within 24 hours.
+            Contact Nikolas Daniel at Daniel Digital Studio. Replies within 24 hours.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="btn-primary"><MessageCircle size={16} /> WhatsApp +234 903 687 0131</a>
