@@ -10,7 +10,7 @@ const QUICK = [
   "What services do you offer?",
   "How do I get started?",
   "What's your pricing?",
-  "Contact Danny Solution",
+  "Contact Daniel Digital Studio",
 ];
 
 function reply(q: string): string {
@@ -19,7 +19,7 @@ function reply(q: string): string {
     return "Website redesigns turn slow, outdated sites into clearer, faster customer journeys in 2–4 weeks. Start with a free redesign audit.";
   }
   if (s.includes("service")) {
-    return "Danny Solution offers website design and redesign, Odoo ERP development, AI automation, eCommerce, Framer and no-code design, and digital growth strategy.";
+    return "Daniel Digital Studio offers website design and redesign, Odoo ERP development, AI automation, eCommerce, Framer and no-code design, and digital growth strategy.";
   }
   if (s.includes("pricing") || s.includes("price") || s.includes("cost") || s.includes("budget")) {
     return "Pricing depends on the work involved. Send your project brief and Nikolas Daniel will reply within 24 hours.";
@@ -33,13 +33,13 @@ function reply(q: string): string {
   if (s.includes("platform") || s.includes("tools")) {
     return "We work with Shopify, Wix, Odoo, Framer, WordPress, Webflow, Squarespace, and Joomla.";
   }
-  return "Great question! Contact Danny Solution using the form or WhatsApp. Nikolas Daniel replies within 24 hours.";
+  return "Great question! Contact Daniel Digital Studio using the form or WhatsApp. Nikolas Daniel replies within 24 hours.";
 }
 
 export default function Chatbot() {
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([
-    { from: "bot", text: "👋 Hi there! I'm the Danny Solution assistant. I can help with website redesigns, services, or getting started. What can I help you with today?" },
+    { from: "bot", text: "👋 Hi there! I'm the Daniel Digital Studio assistant. I can help with website redesigns, services, or getting started. What can I help you with today?" },
   ]);
   const [input, setInput] = useState("");
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -75,7 +75,7 @@ export default function Chatbot() {
                 </div>
                 <div>
                   <div className="flex items-center gap-2 text-sm font-semibold">
-                    Danny Solution Assistant
+                    Daniel Digital Studio Assistant
                     <span className="h-2 w-2 rounded-full bg-green-500 blink-dot" />
                   </div>
                   <div className="text-xs text-muted-foreground">Ask me anything about our services!</div>
@@ -141,7 +141,7 @@ export default function Chatbot() {
       <button
         onClick={() => setOpen((v) => !v)}
         aria-label="Open chat"
-        title="Chat with Danny Solution"
+        title="Chat with Daniel Digital Studio"
         className="group fixed bottom-6 right-6 z-50 grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-[#4F8EF7] to-[#6C63FF] text-white shadow-[0_0_30px_rgba(79,142,247,0.6)] hover:scale-105 transition-transform"
       >
         <MessageCircle size={22} />
