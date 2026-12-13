@@ -31,16 +31,20 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
       - name: Build
+        env:
+          NITRO_PRESET: github_pages
         run: bun run build
       - name: Prepare static site
         run: |
           set -e
           echo "Build output:"
-          find dist -maxdepth 3 -type f | sort | head -n 200
+          find .output dist -maxdepth 3 -type f 2>/dev/null | sort | head -n 200 || true
           mkdir -p _site
-          if [ -d dist/client ]; then
+          if [ -d .output/public ]; then
+            cp -a .output/public/. _site/
+          elif [ -d dist/client ]; then
             cp -a dist/client/. _site/
-          else
+          elif [ -d dist ]; then
             cp -a dist/. _site/
           fi
           if [ ! -f _site/index.html ] && [ -f _site/_shell.html ]; then
@@ -70,7 +74,7 @@ jobs:
             done
             kill "$(cat preview.pid)" || true
           fi
-          if [ -f _site/index.html ]; then
+          if [ -f _site/index.html ] && [ ! -f _site/404.html ]; then
             cp _site/index.html _site/404.html
           fi
           echo "danieldigitalstudio.is-a.dev" > _site/CNAME
