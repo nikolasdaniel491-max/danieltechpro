@@ -5,9 +5,9 @@ import Reveal from "@/components/Reveal";
 export const Route = createFileRoute("/testimonials")({
   head: () => ({
     meta: [
-      { title: "Client Testimonials — Danny Solution" },
+      { title: "Client Testimonials — Daniel Digital Studio" },
       { name: "description", content: "Client feedback on website design, Odoo, eCommerce, and automation work by Nikolas Daniel." },
-      { property: "og:title", content: "Client Testimonials — Danny Solution" },
+      { property: "og:title", content: "Client Testimonials — Daniel Digital Studio" },
       { property: "og:description", content: "Trusted by businesses worldwide." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -17,12 +17,12 @@ export const Route = createFileRoute("/testimonials")({
 });
 
 const T = [
-  { name: "Sarah Mensah", role: "Founder, Mensah Logistics", loc: "Accra, Ghana", initials: "SM", quote: "Danny Solution rebuilt our Odoo workflow. Our team moved from juggling tools to one clear system." },
-  { name: "Marco Reyes", role: "COO, Volt Apparel", loc: "Madrid, Spain", initials: "MR", quote: "The AI support assistant Danny Solution built handles routine customer requests and gives our team more time to focus." },
+  { name: "Sarah Mensah", role: "Founder, Mensah Logistics", loc: "Accra, Ghana", initials: "SM", quote: "Daniel Digital Studio rebuilt our Odoo workflow. Our team moved from juggling tools to one clear system." },
+  { name: "Marco Reyes", role: "COO, Volt Apparel", loc: "Madrid, Spain", initials: "MR", quote: "The AI support assistant Daniel Digital Studio built handles routine customer requests and gives our team more time to focus." },
   { name: "Priya Nair", role: "CMO, Hearth & Hue", loc: "Bengaluru, India", initials: "PN", quote: "Our new Framer website is everything we couldn't articulate. Clean, fast, on-brand, and much easier for customers to use." },
   { name: "Daniel Owusu", role: "CEO, Nova Apparel", loc: "London, UK", initials: "DO", quote: "Nikolas Daniel set up our Google Merchant Center and optimized the product feed end-to-end. The whole experience feels more polished." },
   { name: "Ines Albuquerque", role: "Director, Aurora Studio", loc: "Lisbon, Portugal", initials: "IA", quote: "He gets design. He gets dev. He gets business. Rare combination — and the work absolutely shows it. Highly, highly recommend." },
-  { name: "Kenji Watanabe", role: "Operations Lead, Tide Goods", loc: "Osaka, Japan", initials: "KW", quote: "Odoo customization plus an AI-powered lead engine. Clear communication, fast delivery, no surprises. We will be working with Danny Solution again." },
+  { name: "Kenji Watanabe", role: "Operations Lead, Tide Goods", loc: "Osaka, Japan", initials: "KW", quote: "Odoo customization plus an AI-powered lead engine. Clear communication, fast delivery, no surprises. We will be working with Daniel Digital Studio again." },
 ];
 
 function Testimonials() {
