@@ -140,7 +140,7 @@ function WebsiteRedesign() {
             </ol>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a href="https://wa.me/2349036870131" target="_blank" rel="noreferrer" className="btn-primary">
+              <a href="mailto:nikolasdaniel491@gmail.com?subject=Free%20redesign%20audit"     className="btn-primary">
                 <Mail size={16} /> Get a Free Redesign Audit
               </a>
               <a href="/contact#project-form" className="text-sm font-semibold text-foreground/80 underline-offset-4 hover:text-foreground hover:underline">
