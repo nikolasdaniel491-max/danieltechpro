@@ -45,7 +45,7 @@ function PortfolioPage() {
             dark
             eyebrow="Selected engagements"
             title="Recent work and conversations"
-            copy="Three real businesses, in three cities. One redesign direction under review, and two sets of ideas shared at the owners' request or in conversation."
+            copy="Real businesses and real conversations. Ideas shared are labelled as ideas, and website work links to the live sites."
           />
           <Engagements />
         </div>
