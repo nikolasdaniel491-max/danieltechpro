@@ -11,7 +11,7 @@ import {
   Rocket,
   Search,
 } from "lucide-react";
-import { EMAIL } from "./Visuals";
+import { EMAIL } from "./Visuals"; import { BOOK_CALL_HREF } from "./SiteChrome";
 
 const img = (id: string, w = 1200) =>
   `https://images.unsplash.com/${id}?q=80&w=${w}&auto=format&fit=crop`;
@@ -81,7 +81,7 @@ export function PageHero({
           <h1 className="mt-5 text-5xl font-extrabold leading-[1.02] sm:text-6xl">{title}</h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">{copy}</p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <a href={`mailto:${EMAIL}`} className="btn btn-primary">
+            <a href={BOOK_CALL_HREF} className="btn btn-primary">Book a call</a><a href={`mailto:${EMAIL}`} className="btn btn-outline-light">
               Email Nikolas <ArrowRight className="h-4 w-4" />
             </a>
             <Link to="/portfolio" className="btn btn-outline-light">
