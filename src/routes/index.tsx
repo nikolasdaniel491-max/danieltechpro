@@ -76,7 +76,7 @@ function Hero() {
             <img
               src={IMAGES.hero}
               alt="A bright workspace with laptops on a long desk"
-              className="h-[340px] w-full object-cover sm:h-[460px]"
+              className="h-[340px] w-full object-cover sm:h-[460px]" loading="eager" fetchPriority="high" decoding="async"
             />
           </div>
           <div className="img-zoom absolute -bottom-8 -left-3 hidden w-52 rotate-[-4deg] rounded-3xl shadow-2xl shadow-black/50 ring-4 ring-ink sm:block lg:-left-10">
@@ -114,7 +114,7 @@ function AboutPreview() {
       <div className="wrap grid items-center gap-14 lg:grid-cols-2">
         <div className="relative">
           <div className="img-zoom rounded-[2rem]">
-            <img src={IMAGES.about} alt="People working together around a table" loading="lazy" className="h-[380px] w-full object-cover sm:h-[480px]" />
+            <img src={IMAGES.about} alt="People working together around a table" loading="lazy" decoding="async" className="h-[380px] w-full object-cover sm:h-[480px]" />
           </div>
           <div className="absolute -bottom-6 left-6 rounded-2xl bg-ink px-6 py-5 text-white shadow-xl">
             <p className="display text-lg font-bold">Nikolas Daniel</p>
