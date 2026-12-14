@@ -1,126 +1,95 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
-import Reveal from "@/components/Reveal";
-import PlatformMarquee from "@/components/PlatformMarquee";
-import { CollageVisual, IMAGES } from "@/components/Visuals";
+import { createFileRoute } from "@tanstack/react-router";
+import { Check } from "lucide-react";
+import { CtaBand } from "@/components/SiteChrome";
+import {
+  Engagements,
+  IMAGES,
+  PageHero,
+  Platforms,
+  Process,
+  SectionHead,
+} from "@/components/Sections";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Nikolas Daniel — Daniel Digital Studio" },
-      { name: "description", content: "Meet Nikolas Daniel, the website redesign and digital development creator behind Daniel Digital Studio." },
-      { property: "og:title", content: "About Nikolas Daniel — Daniel Digital Studio" },
-      { property: "og:description", content: "Website redesign and digital development by Nikolas Daniel." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { title: "About Nikolas Daniel | Daniel Digital Studio" },
+      {
+        name: "description",
+        content:
+          "Meet Nikolas Daniel, who runs Daniel Digital Studio. Website redesigns, local SEO and website management for small businesses.",
+      },
     ],
   }),
-  component: About,
+  component: AboutPage,
 });
 
-const SKILLS = [
-  "Odoo Development", "Framer Design", "WordPress", "Webflow",
-  "AI Automation", "Google Merchant Center", "Shopify", "Web Design",
-  "UI/UX", "eCommerce",
+const VALUES = [
+  {
+    title: "I look at it like a customer",
+    copy: "Before I touch a page, I try to use it the way a busy visitor would. If I get stuck, your customers probably do too.",
+  },
+  {
+    title: "I say what is true",
+    copy: "Ideas are labelled as ideas. Concepts are labelled as concepts. You will never find invented clients or results on this site.",
+  },
+  {
+    title: "I keep it manageable",
+    copy: "A good small business site does not need fifty pages. It needs the right pages, kept up to date.",
+  },
 ];
 
-const PLATFORMS = ["Shopify", "Wix", "Odoo", "Framer", "WordPress", "Webflow", "Squarespace", "Joomla"];
-
-function About() {
+function AboutPage() {
   return (
-    <div>
-      <section className="px-6 pt-16 pb-12 text-center">
-        <Reveal>
-          <h1 className="font-display text-4xl font-bold md:text-6xl">
-            About <span className="relative inline-block">
-              Daniel Digital Studio
-              <span className="absolute -bottom-2 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-[#4F8EF7] to-transparent shadow-[0_0_16px_#4F8EF7]" />
-            </span>
-          </h1>
-        </Reveal>
-      </section>
-
-      <section className="mx-auto grid max-w-6xl gap-12 px-6 py-12 md:grid-cols-[300px_1fr] md:gap-16">
-        <Reveal>
-          <div className="flex flex-col items-center md:items-start">
-            <div className="relative">
-              <div className="absolute -inset-2 rounded-full bg-gradient-to-br from-[#4F8EF7] to-[#6C63FF] opacity-60 blur-xl" />
-              <div className="relative grid h-52 w-52 place-items-center rounded-full border-2 border-[#4F8EF7] bg-[#0B1027] font-display text-6xl font-bold text-[#4F8EF7]">
-                ND
-              </div>
-            </div>
-            <div className="mt-6 text-center md:text-left">
-              <div className="font-display text-2xl font-bold">Nikolas Daniel</div>
-              <div className="text-sm text-muted-foreground">Digital Creator & Developer</div>
-            </div>
-          </div>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <div className="space-y-5 text-base leading-relaxed text-muted-foreground md:text-lg">
-            <p>
-              I'm <span className="text-[#4F8EF7] font-medium">Nikolas Daniel</span>, a digital creator focused on
-              <span className="text-foreground"> Odoo development</span>, Framer web design,
-              <span className="text-[#4F8EF7]"> Google Merchant Center</span>, and
-              <span className="text-foreground"> AI automation solutions</span>. I help businesses build modern,
-              high-converting digital systems that improve online presence, and accelerate growth.
-            </p>
-            <p>
-              I've worked with clients worldwide, turning ideas into powerful <span className="text-[#4F8EF7]">Odoo business solutions</span>,
-              stunning <span className="text-[#4F8EF7]">Framer websites</span>, and smart
-              <span className="text-foreground"> AI-powered tools</span>. My approach combines clean design,
-              smart automation, and results-driven execution to deliver fast, efficient, and impactful solutions
-              that help brands stand out and scale confidently.
+    <>
+      <PageHero
+        eyebrow="About"
+        title="Hi, I am Nikolas Daniel."
+        copy="I run Daniel Digital Studio. I help small businesses fix websites that are hard to use, hard to find on Google, or simply out of date."
+        image={IMAGES.about}
+        imageAlt="People working together around a table"
+      />
+      <section className="bg-cream py-20 sm:py-24">
+        <div className="wrap grid gap-14 lg:grid-cols-2">
+          <div>
+            <SectionHead
+              eyebrow="How I work"
+              title="Straight answers, careful pages."
+              copy="When you email the studio, you are writing to me. I will look at your site, tell you what I would change first, and quote clearly before any work starts."
+            />
+            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+              Recent conversations have taken me from a fashion store in New York to a food hub in Lagos and a cupcake business in Houston. Different trades, same problem. Good businesses that are harder to choose online than they should be.
             </p>
           </div>
-        </Reveal>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-6 py-16">
-        <Reveal>
-          <div className="pb-16 pt-2">
-            <CollageVisual main={IMAGES.coding} mainAlt="Building a website on a laptop" small={IMAGES.planning} smallAlt="Planning a project with sticky notes" badge="Design · Build · Grow" />
-          </div>
-          <h2 className="text-center font-display text-3xl font-bold md:text-4xl">My Toolkit</h2>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <div className="mt-10 flex flex-wrap justify-center gap-3">
-            {SKILLS.map((s) => (
-              <span key={s} className="rounded-full border border-[rgba(79,142,247,0.4)] bg-[rgba(79,142,247,0.08)] px-5 py-2 text-sm font-medium text-foreground shadow-[0_0_18px_-6px_rgba(79,142,247,0.6)] transition hover:bg-[rgba(79,142,247,0.18)] hover:shadow-[0_0_28px_-4px_rgba(79,142,247,0.9)]">
-                {s}
-              </span>
+          <div className="space-y-5">
+            {VALUES.map((v) => (
+              <article key={v.title} className="lift rounded-[1.75rem] bg-white p-7 ring-1 ring-border">
+                <h3 className="flex items-center gap-3 text-xl font-bold text-foreground">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-amber-500/20 text-primary">
+                    <Check className="h-5 w-5" />
+                  </span>
+                  {v.title}
+                </h3>
+                <p className="mt-3 leading-relaxed text-muted-foreground">{v.copy}</p>
+              </article>
             ))}
           </div>
-        </Reveal>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-6 py-16">
-        <Reveal>
-          <h2 className="text-center font-display text-3xl font-bold md:text-4xl">Platforms I Work With</h2>
-        </Reveal>
-        <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
-          {PLATFORMS.map((p, i) => (
-            <Reveal key={p} delay={i * 0.05}>
-              <div className="glass card-hover grid h-28 place-items-center">
-                <span className="font-display text-lg font-bold text-muted-foreground transition group-hover:text-[#4F8EF7] hover:text-[#4F8EF7]">{p}</span>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-        <div className="mt-12 hidden md:block">
-          <PlatformMarquee />
         </div>
       </section>
-
-      <section className="mx-auto max-w-4xl px-6 py-20 text-center">
-        <Reveal>
-          <h2 className="font-display text-3xl font-bold md:text-4xl">
-            Have a project in mind? Let's bring it to life.
-          </h2>
-          <div className="mt-8 flex justify-center">
-            <Link to="/contact" className="btn-primary">Get In Touch <ArrowRight size={16} /></Link>
-          </div>
-        </Reveal>
+      <Platforms />
+      <section className="grain-dark py-20 text-white sm:py-24">
+        <div className="wrap">
+          <SectionHead dark eyebrow="Recent work" title="Who I have been talking with" />
+          <Engagements />
+        </div>
       </section>
-    </div>
+      <section className="bg-cream py-20 sm:py-24">
+        <div className="wrap">
+          <SectionHead center eyebrow="Process" title="Working with me is simple" />
+          <Process />
+        </div>
+      </section>
+      <CtaBand />
+    </>
   );
 }
