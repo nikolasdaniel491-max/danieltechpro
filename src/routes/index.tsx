@@ -85,7 +85,7 @@ function Hero() {
           <div className="absolute -top-5 right-4 rounded-2xl bg-white px-5 py-4 text-foreground shadow-xl sm:right-8">
             <p className="display text-sm font-bold">Recent conversations</p>
             <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
-              <MapPin className="h-3.5 w-3.5 text-primary" /> Houston and Lagos
+              <MapPin className="h-3.5 w-3.5 text-primary" /> Houston and Colorado
             </p>
           </div>
         </div>
