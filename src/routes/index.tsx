@@ -13,8 +13,8 @@ import {
 } from "lucide-react";
 import Reveal from "@/components/Reveal";
 
-const WHATSAPP_URL =
-  "https://wa.me/2349036870131?text=Hi%20Nikolas%2C%20I%27d%20like%20a%20free%20website%20audit.";
+const EMAIL_URL =
+  "mailto:nikolasdaniel491@gmail.com?subject=Free%20website%20audit";
 const EMAIL = "nikolasdaniel491@gmail.com";
 
 export const Route = createFileRoute("/")({
@@ -112,13 +112,13 @@ function HomePage() {
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noreferrer"
+              href={EMAIL_URL}
+               
+               
               className="btn-primary inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-semibold"
             >
               <MessageCircle className="h-5 w-5" />
-              Get a free audit on WhatsApp
+              Get a free audit by email
             </a>
             <a
               href={`mailto:${EMAIL}`}
@@ -129,7 +129,7 @@ function HomePage() {
             </a>
           </div>
           <p className="mt-6 text-sm text-muted-foreground">
-            WhatsApp +234 903 687 0131 · Start with a free audit, then
+            Email nikolasdaniel491@gmail.com · Start with a free audit, then
             specific ideas for your website.
           </p>
         </Reveal>
@@ -226,13 +226,13 @@ function HomePage() {
             </p>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
               <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noreferrer"
+                href={EMAIL_URL}
+                 
+                 
                 className="btn-primary inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-semibold"
               >
                 <MessageCircle className="h-5 w-5" />
-                WhatsApp +234 903 687 0131
+                Email nikolasdaniel491@gmail.com
               </a>
               <a
                 href={`mailto:${EMAIL}`}
