@@ -55,7 +55,7 @@ export function CtaBand() {
 export default function SiteChrome({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground">      <a href="#main" className="skip-link">Skip to content</a>
       <header className="sticky top-0 z-40 border-b border-white/10 bg-ink/95 text-white backdrop-blur">
         <div className="wrap flex items-center justify-between gap-4 py-3.5">
           <Logo />
@@ -105,7 +105,7 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
           </nav>
         ) : null}
       </header>
-      <main>{children}</main>
+      <main id="main">{children}</main>
       <footer className="bg-ink text-white">
         <div className="wrap grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
