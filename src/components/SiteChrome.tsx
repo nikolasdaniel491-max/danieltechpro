@@ -1,10 +1,9 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ArrowRight, Mail } from "lucide-react";
-import Chatbot from "./Chatbot";
+import { ArrowRight, Mail, Menu, X } from "lucide-react";
 
-const EMAIL_URL = "mailto:nikolasdaniel491@gmail.com";
+export const EMAIL = "nikolasdaniel491@gmail.com";
+const EMAIL_URL = `mailto:${EMAIL}`;
 
 const NAV = [
   { to: "/", label: "Home" },
@@ -15,135 +14,139 @@ const NAV = [
   { to: "/contact", label: "Contact" },
 ] as const;
 
-export default function SiteChrome({ children }: { children: ReactNode }) {
-  const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const h = () => setScrolled(window.scrollY > 20);
-    h();
-    window.addEventListener("scroll", h);
-    return () => window.removeEventListener("scroll", h);
-  }, []);
-
+function Logo() {
   return (
-    <>
-      <header
-        className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
-          scrolled ? "backdrop-blur-xl bg-[rgba(9,12,27,0.7)] border-b border-[rgba(79,142,247,0.18)]" : "bg-transparent"
-        }`}
-      >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <Link to="/" className="group flex items-center gap-2.5">
-            <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-lg border border-primary/30 bg-surface font-display text-sm font-bold text-primary">DD</span>
-            <span className="font-display text-lg font-bold tracking-tight">
-              Daniel Digital <span className="text-primary"> Studio</span>
-            </span>
-          </Link>
+    <Link to="/" className="flex items-center gap-3" aria-label="Daniel Digital Studio home">
+      <span className="display flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-500 text-xl font-extrabold text-ink">
+        D
+      </span>
+      <span className="leading-tight">
+        <span className="display block text-base font-bold text-white sm:text-lg">Daniel Digital Studio</span>
+        <span className="block text-xs font-medium text-white/60">by Nikolas Daniel</span>
+      </span>
+    </Link>
+  );
+}
 
-          <nav className="hidden items-center gap-6 xl:flex">
+export function CtaBand() {
+  return (
+    <section className="bg-cream px-5 pb-20 pt-4 sm:px-8">
+      <div className="grain-dark mx-auto max-w-7xl overflow-hidden rounded-[2rem] px-7 py-14 text-center text-white sm:px-12 sm:py-16">
+        <p className="eyebrow eyebrow-light justify-center">Start with an email</p>
+        <h2 className="mx-auto mt-4 max-w-2xl text-4xl font-bold leading-[1.05] sm:text-5xl">
+          Tell me what your website should do better.
+        </h2>
+        <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-white/70">
+          A few honest lines are enough. I will reply personally and tell you what I would do first.
+        </p>
+        <div className="mt-9 flex flex-wrap justify-center gap-3">
+          <a href={EMAIL_URL} className="btn btn-primary">
+            <Mail className="h-4 w-4" /> {EMAIL}
+          </a>
+          <Link to="/contact" className="btn btn-outline-light">
+            How contact works <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function SiteChrome({ children }: { children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-ink/95 text-white backdrop-blur">
+        <div className="wrap flex items-center justify-between gap-4 py-3.5">
+          <Logo />
+          <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
             {NAV.map((n) => (
-              <Link key={n.to} to={n.to} className="nav-link text-sm font-medium" activeOptions={{ exact: n.to === "/" }}>
+              <Link
+                key={n.to}
+                to={n.to}
+                activeOptions={{ exact: n.to === "/" }}
+                className="text-sm font-medium text-white/75 transition-colors hover:text-white"
+                activeProps={{ className: "text-sm font-semibold text-amber-400" }}
+              >
                 {n.label}
               </Link>
             ))}
           </nav>
-
-          <a
-            href={EMAIL_URL}
-             
-             
-            aria-label="Email Daniel Digital Studio at nikolasdaniel491@gmail.com"
-            className="btn-ghost shrink-0 px-3 text-sm sm:px-4"
-          >
-            <Mail size={16} />
-            <span className="hidden sm:inline">Email</span>
-            <span className="hidden lg:inline">nikolasdaniel491@gmail.com</span>
-          </a>
-
-          <button
-            aria-label="Toggle menu"
-            className="xl:hidden rounded-md p-2 text-foreground/80 hover:text-foreground"
-            onClick={() => setOpen((v) => !v)}
-          >
-            {open ? <X size={22} /> : <Menu size={22} />}
-          </button>
-        </div>
-
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              className="xl:hidden overflow-hidden border-t border-[rgba(79,142,247,0.18)] bg-[rgba(9,12,27,0.95)] backdrop-blur-xl"
+          <div className="flex items-center gap-2">
+            <a href={EMAIL_URL} className="btn btn-primary hidden !px-5 !py-2.5 text-sm sm:inline-flex">
+              <Mail className="h-4 w-4" /> Email me
+            </a>
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-expanded={open}
+              aria-label={open ? "Close menu" : "Open menu"}
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 lg:hidden"
             >
-              <div className="flex flex-col gap-1 px-6 py-4">
-                {NAV.map((n) => (
-                  <Link
-                    key={n.to}
-                    to={n.to}
-                    onClick={() => setOpen(false)}
-                    className="rounded-md px-3 py-3 text-sm font-medium hover:bg-white/5"
-                  >
+              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
+        </div>
+        {open ? (
+          <nav className="border-t border-white/10 px-5 pb-6 pt-2 lg:hidden" aria-label="Mobile">
+            {NAV.map((n) => (
+              <Link
+                key={n.to}
+                to={n.to}
+                onClick={() => setOpen(false)}
+                className="display block border-b border-white/10 py-3.5 text-lg font-semibold text-white/90 last:border-0"
+              >
+                {n.label}
+              </Link>
+            ))}
+            <a href={EMAIL_URL} className="btn btn-primary mt-5 w-full">
+              <Mail className="h-4 w-4" /> {EMAIL}
+            </a>
+          </nav>
+        ) : null}
+      </header>
+      <main>{children}</main>
+      <footer className="bg-ink text-white">
+        <div className="wrap grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
+          <div>
+            <Logo />
+            <p className="mt-6 max-w-sm leading-relaxed text-white/65">
+              I help small businesses look clear and credible online. Redesigns, local SEO, and steady website care, without the jargon.
+            </p>
+            <a href={EMAIL_URL} className="mt-6 inline-flex items-center gap-2 font-semibold text-amber-400 hover:text-amber-300">
+              <Mail className="h-4 w-4" /> {EMAIL}
+            </a>
+          </div>
+          <nav aria-label="Footer">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-white/45">Pages</p>
+            <ul className="mt-5 space-y-3">
+              {NAV.map((n) => (
+                <li key={n.to}>
+                  <Link to={n.to} className="text-white/75 transition-colors hover:text-white">
                     {n.label}
                   </Link>
-                ))}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </header>
-
-      <main className="pt-20">{children}</main>
-
-      <Footer />
-
-      {/* Floating CTA */}
-      <Link
-        to="/contact"
-        className="fixed bottom-6 left-6 z-30 hidden md:inline-flex btn-primary text-sm shadow-2xl"
-      >
-        Start a Project <ArrowRight size={16} />
-      </Link>
-
-      <Chatbot />
-    </>
-  );
-}
-
-function Footer() {
-  return (
-    <footer className="mt-24 border-t border-[rgba(79,142,247,0.15)] bg-[#051127]/60">
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-3">
-        <div>
-          <div className="flex items-center gap-2.5">
-            <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-lg border border-primary/30 bg-surface font-display text-sm font-bold text-primary">DD</span>
-            <span className="font-display text-lg font-bold">Daniel Digital Studio</span>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-white/45">What I do</p>
+            <ul className="mt-5 space-y-3 text-white/75">
+              <li>Website redesigns</li>
+              <li>New small business websites</li>
+              <li>Local SEO and Google visibility</li>
+              <li>Website management</li>
+              <li>Online selling setup</li>
+            </ul>
           </div>
-          <p className="mt-4 max-w-sm text-sm text-muted-foreground">
-            Clear, fast websites and digital systems designed to help businesses grow.
-          </p>
         </div>
-        <div>
-          <h4 className="text-sm font-semibold uppercase tracking-wider text-[#4F8EF7]">Explore</h4>
-          <ul className="mt-4 space-y-2 text-sm">
-            {NAV.map((n) => (
-              <li key={n.to}><Link to={n.to} className="text-muted-foreground hover:text-foreground">{n.label}</Link></li>
-            ))}
-          </ul>
+        <div className="border-t border-white/10">
+          <div className="wrap flex flex-wrap items-center justify-between gap-3 py-6 text-sm text-white/50">
+            <p>Daniel Digital Studio. Run by Nikolas Daniel.</p>
+            <p>Built with care, and kept honest.</p>
+          </div>
         </div>
-        <div>
-          <h4 className="text-sm font-semibold uppercase tracking-wider text-[#4F8EF7]">Contact</h4>
-          <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-            <li><a href={EMAIL_URL}     className="hover:text-foreground">Email · nikolasdaniel491@gmail.com</a></li>
-            <li><Link to="/contact" className="hover:text-foreground">Project enquiry form</Link></li>
-          </ul>
-        </div>
-      </div>
-      <div className="border-t border-white/5 py-6 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} Daniel Digital Studio. Now Booking December Projects.
-      </div>
-    </footer>
+      </footer>
+    </div>
   );
 }
