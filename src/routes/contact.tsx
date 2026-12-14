@@ -1,14 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { MessageCircle, Send } from "lucide-react";
+import { Mail, Send } from "lucide-react";
 import Reveal from "@/components/Reveal";
 
-const WHATSAPP_URL = "https://wa.me/2349036870131";
+const EMAIL_URL = "mailto:nikolasdaniel491@gmail.com";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
       { title: "Contact Nikolas Daniel — Daniel Digital Studio" },
-      { name: "description", content: "Contact Nikolas Daniel at Daniel Digital Studio on WhatsApp or through the project enquiry form. Replies within 24 hours." },
+      { name: "description", content: "Contact Nikolas Daniel at Daniel Digital Studio by email or through the project enquiry form. Replies within 24 hours." },
       { property: "og:title", content: "Contact Nikolas Daniel — Daniel Digital Studio" },
       { property: "og:description", content: "Start a website redesign or project enquiry with Nikolas Daniel." },
       { property: "og:type", content: "website" },
@@ -30,7 +30,7 @@ function Contact() {
             Contact Nikolas Daniel at Daniel Digital Studio. Replies within 24 hours.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="btn-primary"><MessageCircle size={16} /> WhatsApp +234 903 687 0131</a>
+            <a href={EMAIL_URL}     className="btn-primary"><Mail size={16} /> Email nikolasdaniel491@gmail.com</a>
             <a href="#project-form" className="btn-ghost">Open Contact Form</a>
           </div>
         </Reveal>
@@ -39,13 +39,13 @@ function Contact() {
       <section className="mx-auto grid max-w-6xl gap-8 px-6 pb-12 md:grid-cols-[1fr_1.4fr]">
         <Reveal>
           <div className="space-y-4">
-            <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="glass card-hover flex items-start gap-4 p-6">
+            <a href={EMAIL_URL}     className="glass card-hover flex items-start gap-4 p-6">
               <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#4F8EF7] to-[#6C63FF] text-white">
-                <MessageCircle size={20} />
+                <Mail size={20} />
               </div>
               <div className="min-w-0">
-                <div className="text-xs uppercase tracking-wider text-muted-foreground">WhatsApp</div>
-                <div className="mt-1 font-medium text-foreground">+234 903 687 0131</div>
+                <div className="text-xs uppercase tracking-wider text-muted-foreground">Email</div>
+                <div className="mt-1 font-medium break-all text-foreground">nikolasdaniel491@gmail.com</div>
                 <div className="mt-1 text-xs text-muted-foreground">Replies within 24 hours</div>
               </div>
             </a>
@@ -65,7 +65,7 @@ function Contact() {
                 `Budget: ${String(fields.get("budget") ?? "")}`,
                 `Project: ${String(fields.get("description") ?? "")}`,
               ].join("\n");
-              window.open(`${WHATSAPP_URL}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+              window.location.href = `${EMAIL_URL}?subject=${encodeURIComponent("Project enquiry")}&body=${encodeURIComponent(message)}`;
             }}
             className="glass p-6 md:p-8"
           >
@@ -102,7 +102,7 @@ function Contact() {
                   <textarea required name="description" rows={5} className={inputCls} placeholder="Tell us what you’d like to improve and any important details." />
                 </Field>
                 <button type="submit" className="btn-primary w-full justify-center">
-                  Continue on WhatsApp <Send size={16} />
+                  Continue by email <Send size={16} />
                 </button>
                 <p className="text-center text-xs text-muted-foreground">
                   50+ projects delivered · 30+ happy clients · replies within 24 hours
