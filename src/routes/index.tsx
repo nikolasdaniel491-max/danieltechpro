@@ -14,18 +14,18 @@ import {
 } from "@/components/Sections";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
+  head: () => ({ links: [{ rel: "canonical", href: "https://danieldigitalstudio.is-a.dev/" }],
     meta: [
-      { title: "Daniel Digital Studio | Nikolas Daniel, Website Redesign and Local SEO" },
+      { title: "Website Redesign for Small Businesses | Daniel Digital Studio" },
       {
         name: "description",
         content:
-          "Daniel Digital Studio is run by Nikolas Daniel. Website redesigns, local SEO and website management for small businesses, explained in plain English.",
+          "Website redesign for small businesses by Daniel Digital Studio: clearer pages, local SEO basics, and an easy way for customers to enquire by email.",
       },
-      { property: "og:title", content: "Daniel Digital Studio | Nikolas Daniel" },
+      { property: "og:title", content: "Website Redesign for Small Businesses | Daniel Digital Studio" }, { property: "og:url", content: "https://danieldigitalstudio.is-a.dev/" }, { property: "og:site_name", content: "Daniel Digital Studio" },
       {
         property: "og:description",
-        content: "A website that makes your business easy to choose. Redesigns, local SEO and steady website care.",
+        content: "Calm, clear website redesign and local SEO for small businesses, by Daniel Digital Studio. See recent work and book a call by email.", }, { property: "og:image", content: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1200&q=75" }, { name: "twitter:title", content: "Website Redesign for Small Businesses | Daniel Digital Studio" }, { name: "twitter:description", content: "Website redesign for small businesses by Daniel Digital Studio: clearer pages, local SEO basics, and an easy way for customers to enquire by email." }, { name: "twitter:image", content: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1200&q=75"
       },
     ],
   }),
@@ -50,7 +50,7 @@ function Hero() {
             <Sparkles className="h-3.5 w-3.5 text-amber-400" /> Daniel Digital Studio, run by Nikolas Daniel
           </span>
           <h1 className="mt-7 text-5xl font-extrabold leading-[1.02] sm:text-6xl lg:text-7xl">
-            A website that makes your business <span className="text-amber-400">easy to choose.</span>
+            Calm, clear website redesign for <span className="text-amber-400">small businesses.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75 sm:text-xl">
             I redesign small business websites so they read clearly, load well on phones, and give visitors one obvious next step. No jargon. No inflated promises.
