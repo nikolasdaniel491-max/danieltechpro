@@ -4,6 +4,14 @@ import { ArrowRight, Mail, Menu, X } from "lucide-react";
 
 export const EMAIL = "nikolasdaniel491@gmail.com";
 const EMAIL_URL = `mailto:${EMAIL}`;
+export const BOOK_CALL_HREF =
+  EMAIL_URL +
+  "?subject=" +
+  encodeURIComponent("Book a call - Daniel Digital Studio") +
+  "&body=" +
+  encodeURIComponent(
+    "Hi Nikolas,\n\nI would like to book a call.\n\nName:\nBusiness:\nWebsite:\nWhat I want help with:\nPreferred day/time:\nTimezone:\n\nThanks,\n",
+  );
 
 const NAV = [
   { to: "/", label: "Home" },
@@ -32,15 +40,15 @@ export function CtaBand() {
   return (
     <section className="bg-cream px-5 pb-20 pt-4 sm:px-8">
       <div className="grain-dark mx-auto max-w-7xl overflow-hidden rounded-[2rem] px-7 py-14 text-center text-white sm:px-12 sm:py-16">
-        <p className="eyebrow eyebrow-light justify-center">Start with an email</p>
+        <p className="eyebrow eyebrow-light justify-center">Book a call or start with an email</p>
         <h2 className="mx-auto mt-4 max-w-2xl text-4xl font-bold leading-[1.05] sm:text-5xl">
           Tell me what your website should do better.
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-white/70">
-          A few honest lines are enough. I will reply personally and tell you what I would do first.
+          Book a call by email with a preferred day and time, or send a few honest lines about your website. I will reply personally.
         </p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
-          <a href={EMAIL_URL} className="btn btn-primary">
+          <a href={BOOK_CALL_HREF} className="btn btn-primary">Book a call</a><a href={EMAIL_URL} className="btn btn-outline-light">
             <Mail className="h-4 w-4" /> {EMAIL}
           </a>
           <Link to="/contact" className="btn btn-outline-light">
@@ -73,7 +81,7 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            <a href={EMAIL_URL} className="btn btn-primary hidden !px-5 !py-2.5 text-sm sm:inline-flex">
+            <a href={BOOK_CALL_HREF} className="btn btn-primary hidden !px-5 !py-2.5 text-sm sm:inline-flex">Book a call</a><a href={EMAIL_URL} className="btn btn-outline-light hidden !px-5 !py-2.5 text-sm xl:inline-flex">
               <Mail className="h-4 w-4" /> Email me
             </a>
             <button
@@ -99,7 +107,7 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
                 {n.label}
               </Link>
             ))}
-            <a href={EMAIL_URL} className="btn btn-primary mt-5 w-full">
+            <a href={BOOK_CALL_HREF} className="btn btn-primary mt-5 w-full">Book a call</a><a href={EMAIL_URL} className="btn btn-outline-light mt-3 w-full">
               <Mail className="h-4 w-4" /> {EMAIL}
             </a>
           </nav>
@@ -113,7 +121,7 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
             <p className="mt-6 max-w-sm leading-relaxed text-white/65">
               I help small businesses look clear and credible online. Redesigns, local SEO, and steady website care, without the jargon.
             </p>
-            <a href={EMAIL_URL} className="mt-6 inline-flex items-center gap-2 font-semibold text-amber-400 hover:text-amber-300">
+            <a href={BOOK_CALL_HREF} className="btn btn-primary mt-6">Book a call</a><br /><a href={EMAIL_URL} className="mt-4 inline-flex items-center gap-2 font-semibold text-amber-400 hover:text-amber-300">
               <Mail className="h-4 w-4" /> {EMAIL}
             </a>
           </div>
