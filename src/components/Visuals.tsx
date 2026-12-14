@@ -20,9 +20,15 @@ export const IMAGES = {
   wireframe: u("photo-1581291518857-4e27b48ff24e", 900),
 };
 
-/* Images matched to the three core services, in order:
-   Website Redesign, Local SEO, Website Management. */
-export const SERVICE_IMAGES = [IMAGES.webDesign, IMAGES.dashboard, IMAGES.mobile];
+/* Images matched to the five homepage services, in order:
+   Lead sales, Local SEO, Management, Content updates, Redesign. */
+export const SERVICE_IMAGES = [
+  IMAGES.checkout,
+  IMAGES.dashboard,
+  IMAGES.coding,
+  IMAGES.wireframe,
+  IMAGES.webDesign,
+];
 
 export const EMAIL_HREF =
   "mailto:nikolasdaniel491@gmail.com?subject=Website%20redesign%20enquiry%20—%20Daniel%20Digital%20Studio";
