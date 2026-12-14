@@ -284,7 +284,7 @@ const FEEDBACK = [
 export function Feedback() {
   return (
     <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {FEEDBACK.map((f) => (
+      {FEEDBACK.slice(-2).map((f) => (
         <figure key={f.name} className="lift flex flex-col rounded-[1.75rem] bg-white p-7 ring-1 ring-border">
           <span className="display text-5xl leading-none text-amber-500">&ldquo;</span>
           <blockquote className="mt-2 flex-1 text-lg leading-relaxed text-foreground/85">{f.copy}</blockquote>
