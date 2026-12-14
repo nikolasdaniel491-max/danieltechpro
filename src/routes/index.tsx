@@ -1,274 +1,229 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Check, Mail, MapPin, Sparkles } from "lucide-react";
+import { CtaBand, EMAIL } from "@/components/SiteChrome";
 import {
-  ArrowRight,
-  ClipboardCheck,
-  Mail,
-  MapPin,
-  MessageCircle,
-  PenLine,
-  RefreshCw,
-  Search,
-  TrendingUp,
-  Wrench,
-} from "lucide-react";
-import Reveal from "@/components/Reveal";
-import { HeroVisual, ProcessVisual, SERVICE_IMAGES, ShowcaseSection } from "@/components/Visuals";
-
-const EMAIL_URL =
-  "mailto:nikolasdaniel491@gmail.com?subject=Free%20website%20audit";
-const EMAIL = "nikolasdaniel491@gmail.com";
+  Concepts,
+  Engagements,
+  Faq,
+  Feedback,
+  IMAGES,
+  Platforms,
+  Process,
+  SectionHead,
+  ServicesList,
+} from "@/components/Sections";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      {
-        title:
-          "Daniel Digital Studio — Nikolas Daniel | Website Redesign, Local SEO & Website Management",
-      },
+      { title: "Daniel Digital Studio | Nikolas Daniel, Website Redesign and Local SEO" },
       {
         name: "description",
         content:
-          "Daniel Digital Studio by Nikolas Daniel. I redesign websites that turn visitors into customers, with lead sales and marketing, local SEO and Google visibility, website management, fixes and content updates. Start with a free audit.",
+          "Daniel Digital Studio is run by Nikolas Daniel. Website redesigns, local SEO and website management for small businesses, explained in plain English.",
       },
-      {
-        property: "og:title",
-        content: "Daniel Digital Studio — Nikolas Daniel",
-      },
+      { property: "og:title", content: "Daniel Digital Studio | Nikolas Daniel" },
       {
         property: "og:description",
-        content:
-          "I redesign websites that turn visitors into customers. Now Booking December Projects.",
+        content: "A website that makes your business easy to choose. Redesigns, local SEO and steady website care.",
       },
     ],
   }),
   component: HomePage,
 });
 
-const services = [
-  {
-    icon: TrendingUp,
-    title: "Lead sales & marketing",
-    body: "Clear offers, strong calls to action and simple enquiry paths, so the people who land on your website know exactly what to do next.",
-  },
-  {
-    icon: MapPin,
-    title: "Local SEO & Google visibility",
-    body: "Help nearby customers find you on Google with sensible local search basics, clear service pages and accurate business details.",
-  },
-  {
-    icon: Wrench,
-    title: "Website management & fixes",
-    body: "Ongoing care for your existing website: fixing what is broken, tidying what is confusing and keeping pages working as they should.",
-  },
-  {
-    icon: PenLine,
-    title: "Content updates",
-    body: "Fresh wording, new sections and updated details that explain what you do, who it is for and why someone should contact you.",
-  },
-  {
-    icon: RefreshCw,
-    title: "Redesign only if needed",
-    body: "A full redesign is not always the answer. If targeted fixes will do the job, that is what I will recommend first.",
-  },
+const MARQUEE = [
+  "Website redesigns",
+  "Local SEO",
+  "Google visibility",
+  "Website management",
+  "Online selling setup",
+  "Landing pages",
 ];
 
-const steps = [
-  {
-    icon: Search,
-    title: "Free audit first",
-    body: "Send me your website and I will look at it properly: clarity, trust, speed of understanding, contact paths and Google visibility.",
-  },
-  {
-    icon: ClipboardCheck,
-    title: "Then specific ideas",
-    body: "You get specific, practical ideas for your site — what to fix, what to change and what to leave alone. No free preview or mockup, just honest, useful direction.",
-  },
-  {
-    icon: ArrowRight,
-    title: "Then we decide together",
-    body: "If the ideas make sense, we agree the work: fixes, content updates, ongoing management, or a redesign only if your site truly needs one.",
-  },
-];
+function Hero() {
+  return (
+    <section className="grain-dark overflow-hidden text-white">
+      <div className="wrap grid items-center gap-14 py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:py-24">
+        <div>
+          <span className="chip border border-white/20 bg-white/10 text-white/90">
+            <Sparkles className="h-3.5 w-3.5 text-amber-400" /> Daniel Digital Studio, run by Nikolas Daniel
+          </span>
+          <h1 className="mt-7 text-5xl font-extrabold leading-[1.02] sm:text-6xl lg:text-7xl">
+            A website that makes your business <span className="text-amber-400">easy to choose.</span>
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75 sm:text-xl">
+            I redesign small business websites so they read clearly, load well on phones, and give visitors one obvious next step. No jargon. No inflated promises.
+          </p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <a href={`mailto:${EMAIL}`} className="btn btn-primary">
+              <Mail className="h-4 w-4" /> Email Nikolas
+            </a>
+            <Link to="/portfolio" className="btn btn-outline-light">
+              See recent work <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/70">
+            {["Plain English, start to finish", "Honest about what is done", "Built for phones first"].map((t) => (
+              <li key={t} className="flex items-center gap-2">
+                <Check className="h-4 w-4 text-teal-300" /> {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
+          <div className="img-zoom rounded-[2rem] shadow-2xl shadow-black/50 ring-1 ring-white/15">
+            <img
+              src={IMAGES.hero}
+              alt="A bright workspace with laptops on a long desk"
+              className="h-[340px] w-full object-cover sm:h-[460px]"
+            />
+          </div>
+          <div className="img-zoom absolute -bottom-8 -left-3 hidden w-52 rotate-[-4deg] rounded-3xl shadow-2xl shadow-black/50 ring-4 ring-ink sm:block lg:-left-10">
+            <img src={IMAGES.heroSmall} alt="A customer paying at a small business counter" className="h-36 w-full object-cover" />
+          </div>
+          <div className="absolute -top-5 right-4 rounded-2xl bg-white px-5 py-4 text-foreground shadow-xl sm:right-8">
+            <p className="display text-sm font-bold">Recent conversations</p>
+            <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
+              <MapPin className="h-3.5 w-3.5 text-primary" /> New York, Houston and Lagos
+            </p>
+          </div>
+        </div>
+      </div>
+      <div className="border-t border-white/10 py-5" aria-hidden="true">
+        <div className="marquee">
+          {[...MARQUEE, ...MARQUEE].map((m, i) => (
+            <span key={i} className="display flex items-center gap-10 whitespace-nowrap text-lg font-bold text-white/45">
+              {m} <span className="text-amber-500">*</span>
+            </span>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function AboutPreview() {
+  const values = [
+    { title: "Plain English", copy: "You will always know what I am doing and why. If something sounds like jargon, I have not explained it well enough." },
+    { title: "Honest labels", copy: "Ideas shared are labelled as ideas. Concepts are labelled as concepts. I do not dress either up as results." },
+    { title: "Phones first", copy: "Most of your visitors are on a phone, often in a hurry. Every page has to work for them first." },
+  ];
+  return (
+    <section className="bg-cream py-20 sm:py-24">
+      <div className="wrap grid items-center gap-14 lg:grid-cols-2">
+        <div className="relative">
+          <div className="img-zoom rounded-[2rem]">
+            <img src={IMAGES.about} alt="People working together around a table" loading="lazy" className="h-[380px] w-full object-cover sm:h-[480px]" />
+          </div>
+          <div className="absolute -bottom-6 left-6 rounded-2xl bg-ink px-6 py-5 text-white shadow-xl">
+            <p className="display text-lg font-bold">Nikolas Daniel</p>
+            <p className="text-sm text-white/65">Founder, Daniel Digital Studio</p>
+          </div>
+        </div>
+        <div>
+          <SectionHead
+            eyebrow="About the studio"
+            title="One person. Straight answers. Careful work."
+            copy="I am Nikolas. When you email Daniel Digital Studio, you are writing to me, not a support queue. I look at your site the way a customer would, then fix the parts that are quietly costing you enquiries."
+          />
+          <div className="mt-10 space-y-6">
+            {values.map((v) => (
+              <div key={v.title} className="flex gap-4">
+                <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-500/20 text-primary">
+                  <Check className="h-4 w-4" />
+                </span>
+                <div>
+                  <h3 className="text-lg font-bold text-foreground">{v.title}</h3>
+                  <p className="mt-1 leading-relaxed text-muted-foreground">{v.copy}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <Link to="/about" className="btn btn-dark mt-10">
+            More about Nikolas <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function HomePage() {
   return (
-    <main>
-      <section className="mx-auto max-w-6xl px-5 pb-20 pt-20 text-center sm:px-8 sm:pt-28">
-        <Reveal>
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-primary">
-            Daniel Digital Studio · Nikolas Daniel
-          </p>
-          <p className="glass mx-auto mt-6 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-foreground">
-            <span className="h-2 w-2 rounded-full bg-primary" />
-            Now Booking December Projects
-          </p>
-          <h1 className="mx-auto mt-8 max-w-4xl font-display text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
-            I redesign websites that turn visitors into customers.
-          </h1>
-          <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            I'm Nikolas Daniel of Daniel Digital Studio. I lead with sales and
-            marketing, local SEO and Google visibility, website management
-            and fixes, and content updates — and I recommend a redesign only
-            if your website truly needs one.
-          </p>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <a
-              href={EMAIL_URL}
-               
-               
-              className="btn-primary inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-semibold"
-            >
-              <MessageCircle className="h-5 w-5" />
-              Get a free audit by email
-            </a>
-            <a
-              href={`mailto:${EMAIL}`}
-              className="btn-ghost inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-semibold"
-            >
-              <Mail className="h-5 w-5" />
-              {EMAIL}
-            </a>
+    <>
+      <Hero />
+      <section className="bg-cream py-20 sm:py-24">
+        <div className="wrap">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHead
+              eyebrow="Services"
+              title="What I can help with"
+              copy="Four core services cover most of what small businesses ask me for. Start with one. Add more only if it earns its place."
+            />
+            <Link to="/services" className="btn btn-outline">
+              All services <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
-          <p className="mt-6 text-sm text-muted-foreground">
-            Email nikolasdaniel491@gmail.com · Start with a free audit, then
-            specific ideas for your website.
-          </p>
-        </Reveal>
-        <div className="mx-auto mt-16 max-w-4xl text-left">
-          <HeroVisual />
+          <ServicesList limit={4} />
         </div>
       </section>
-
-      <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-8">
-        <Reveal>
-          <p className="text-center text-xs font-semibold uppercase tracking-[0.25em] text-primary">
-            How I help
-          </p>
-          <h2 className="mx-auto mt-4 max-w-3xl text-center font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-            Marketing first. Redesign only if needed.
-          </h2>
-        </Reveal>
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((service, index) => (
-            <Reveal key={service.title} delay={index * 0.07}>
-              <article className="glass card-hover group h-full overflow-hidden rounded-3xl p-7">
-                <div className="relative -mx-7 -mt-7 mb-6 aspect-[16/9] overflow-hidden">
-                  <img src={SERVICE_IMAGES[index]} alt={service.title} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#07101f]/70 via-transparent to-transparent" />
-                </div>
-                <service.icon className="h-7 w-7 text-primary" />
-                <h3 className="mt-5 font-display text-2xl font-semibold">
-                  {service.title}
-                </h3>
-                <p className="mt-3 leading-relaxed text-muted-foreground">
-                  {service.body}
-                </p>
-              </article>
-            </Reveal>
-          ))}
-          <Reveal delay={0.35}>
-            <article className="glass card-hover flex h-full flex-col justify-between rounded-3xl p-7">
-              <div>
-                <h3 className="font-display text-2xl font-semibold">
-                  Not sure what your site needs?
-                </h3>
-                <p className="mt-3 leading-relaxed text-muted-foreground">
-                  That is exactly what the free audit is for. You will get
-                  specific ideas before you commit to anything.
-                </p>
-              </div>
-              <Link
-                to="/services"
-                className="mt-6 inline-flex items-center gap-2 font-semibold text-primary"
-              >
-                See services <ArrowRight className="h-4 w-4" />
-              </Link>
-            </article>
-          </Reveal>
-        </div>
-      </section>
-
-      <ShowcaseSection />
-
-      <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-8">
-        <Reveal>
-          <p className="text-center text-xs font-semibold uppercase tracking-[0.25em] text-primary">
-            How it works
-          </p>
-          <h2 className="mx-auto mt-4 max-w-3xl text-center font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-            A free audit, then specific ideas.
-          </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-center leading-relaxed text-muted-foreground">
-            No free preview and no free mockup. Instead, you get a proper look
-            at your website and clear next steps you can actually use.
-          </p>
-        </Reveal>
-        <div className="mt-12">
-          <ProcessVisual />
-        </div>
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {steps.map((step, index) => (
-            <Reveal key={step.title} delay={index * 0.07}>
-              <article className="glass card-hover h-full rounded-3xl p-7">
-                <step.icon className="h-7 w-7 text-primary" />
-                <h3 className="mt-5 font-display text-2xl font-semibold">
-                  {step.title}
-                </h3>
-                <p className="mt-3 leading-relaxed text-muted-foreground">
-                  {step.body}
-                </p>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-5 pb-24 sm:px-8">
-        <Reveal>
-          <div className="glass rounded-[2rem] px-7 py-12 text-center sm:px-12">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-primary">
-              Now Booking December Projects
-            </p>
-            <h2 className="mx-auto mt-4 max-w-3xl font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-              Want your website to bring you customers?
-            </h2>
-            <p className="mx-auto mt-5 max-w-2xl leading-relaxed text-muted-foreground">
-              Message Nikolas Daniel at Daniel Digital Studio for a free audit
-              of your website, followed by specific ideas — no obligation and
-              no free mockup, just a clear view of what would help.
-            </p>
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-              <a
-                href={EMAIL_URL}
-                 
-                 
-                className="btn-primary inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-semibold"
-              >
-                <MessageCircle className="h-5 w-5" />
-                Email nikolasdaniel491@gmail.com
-              </a>
-              <a
-                href={`mailto:${EMAIL}`}
-                className="btn-ghost inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-semibold"
-              >
-                <Mail className="h-5 w-5" />
-                {EMAIL}
-              </a>
-            </div>
-            <p className="mt-7 text-sm text-muted-foreground">
-              Prefer to look around first?{" "}
-              <Link to="/portfolio" className="font-semibold text-primary">
-                See the portfolio
-              </Link>{" "}
-              or{" "}
-              <Link to="/about" className="font-semibold text-primary">
-                read about Nikolas Daniel
-              </Link>
-              .
-            </p>
+      <AboutPreview />
+      <Platforms />
+      <section className="grain-dark py-20 text-white sm:py-24">
+        <div className="wrap">
+          <SectionHead
+            dark
+            eyebrow="Selected work"
+            title="Recent work and conversations"
+            copy="These are real businesses I have worked with or advised. Each card says exactly what happened, and what has not happened yet."
+          />
+          <Engagements />
+          <div className="mt-12 text-center">
+            <Link to="/portfolio" className="btn btn-outline-light">
+              Open the portfolio <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
-        </Reveal>
+        </div>
       </section>
-    </main>
+      <section className="bg-cream py-20 sm:py-24">
+        <div className="wrap">
+          <SectionHead
+            eyebrow="Design directions"
+            title="Concept pages, clearly labelled"
+            copy="These show the kind of layout and feel I can build for different trades. They are illustrative concepts, not client projects."
+          />
+          <Concepts />
+        </div>
+      </section>
+      <section className="bg-surface-2/60 py-20 sm:py-24">
+        <div className="wrap">
+          <SectionHead
+            center
+            eyebrow="How it works"
+            title="A calm, simple process"
+            copy="No big reveal at the end. You see the direction early, and you stay in the loop while I build."
+          />
+          <Process />
+        </div>
+      </section>
+      <section className="bg-cream py-20 sm:py-24">
+        <div className="wrap">
+          <SectionHead
+            eyebrow="Feedback"
+            title="What owners have said so far"
+            copy="I will not invent testimonials. Here is the real feedback and response from recent conversations, summarised honestly."
+          />
+          <Feedback />
+        </div>
+      </section>
+      <section className="bg-surface-2/60 py-20 sm:py-24">
+        <div className="wrap max-w-5xl">
+          <SectionHead center eyebrow="Questions" title="Things people ask me" />
+          <Faq limit={4} />
+        </div>
+      </section>
+      <CtaBand />
+    </>
   );
 }
