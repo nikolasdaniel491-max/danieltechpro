@@ -1,132 +1,130 @@
+import { useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Mail, Send } from "lucide-react";
-import Reveal from "@/components/Reveal";
-import { IMAGES, PageBanner } from "@/components/Visuals";
-
-const EMAIL_URL = "mailto:nikolasdaniel491@gmail.com";
+import { ArrowRight, Check, Mail, Send } from "lucide-react";
+import { EMAIL } from "@/components/SiteChrome";
+import { Faq, IMAGES, PageHero, SectionHead } from "@/components/Sections";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact Nikolas Daniel — Daniel Digital Studio" },
-      { name: "description", content: "Contact Nikolas Daniel at Daniel Digital Studio by email or through the project enquiry form. Replies within 24 hours." },
-      { property: "og:title", content: "Contact Nikolas Daniel — Daniel Digital Studio" },
-      { property: "og:description", content: "Start a website redesign or project enquiry with Nikolas Daniel." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { title: "Contact Nikolas Daniel | Daniel Digital Studio" },
+      {
+        name: "description",
+        content:
+          "Contact Nikolas Daniel at Daniel Digital Studio by email about a website redesign, local SEO or website management.",
+      },
     ],
   }),
-  component: Contact,
+  component: ContactPage,
 });
 
-function Contact() {
-  return (
-    <div>
-      <section className="px-6 pt-16 pb-10 text-center">
-        <Reveal>
-          <h1 className="font-display text-4xl font-bold md:text-6xl">
-            Let's Work <span className="text-[#4F8EF7] text-glow">Together</span>
-          </h1>
-          <p className="mx-auto mt-5 max-w-xl text-muted-foreground">
-            Contact Nikolas Daniel at Daniel Digital Studio. Replies within 24 hours.
-          </p>
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <a href={EMAIL_URL}     className="btn-primary"><Mail size={16} /> Email nikolasdaniel491@gmail.com</a>
-            <a href="#project-form" className="btn-ghost">Open Contact Form</a>
-          </div>
-        </Reveal>
-      </section>
+const inputClass =
+  "w-full rounded-2xl border border-border bg-cream/60 px-4 py-3.5 text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/25";
 
-      <div className="pb-12">
-        <PageBanner src={IMAGES.cafe} alt="A welcoming café interior" caption="Tell me about your business — I reply by email, usually within 24 hours." />
-      </div>
-      <section className="mx-auto grid max-w-6xl gap-8 px-6 pb-12 md:grid-cols-[1fr_1.4fr]">
-        <Reveal>
-          <div className="space-y-4">
-            <a href={EMAIL_URL}     className="glass card-hover flex items-start gap-4 p-6">
-              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#4F8EF7] to-[#6C63FF] text-white">
-                <Mail size={20} />
-              </div>
-              <div className="min-w-0">
-                <div className="text-xs uppercase tracking-wider text-muted-foreground">Email</div>
-                <div className="mt-1 font-medium break-all text-foreground">nikolasdaniel491@gmail.com</div>
-                <div className="mt-1 text-xs text-muted-foreground">Replies within 24 hours</div>
-              </div>
+function ContactPage() {
+  const [form, setForm] = useState({ name: "", business: "", website: "", message: "" });
+  const set = (k: keyof typeof form) => (e: { target: { value: string } }) =>
+    setForm((f) => ({ ...f, [k]: e.target.value }));
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    const subject = encodeURIComponent(`Website enquiry from ${form.business || form.name || "your website"}`);
+    const body = encodeURIComponent(
+      [
+        `Name: ${form.name}`,
+        `Business: ${form.business}`,
+        `Current website: ${form.website || "None yet"}`,
+        "",
+        form.message,
+      ].join("\n"),
+    );
+    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+  };
+
+  return (
+    <>
+      <PageHero
+        eyebrow="Contact"
+        title="Start with a short email."
+        copy="Tell me about your business and what your website should do better. I read every message myself and reply personally."
+        image={IMAGES.heroSmall}
+        imageAlt="A customer paying at a small business counter"
+      />
+      <section className="bg-cream py-20 sm:py-24">
+        <div className="wrap grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+          <div>
+            <SectionHead
+              eyebrow="Email only"
+              title="One inbox. One person."
+              copy="No call centre and no ticket queue. Your email comes straight to me."
+            />
+            <a
+              href={`mailto:${EMAIL}`}
+              className="lift mt-9 flex items-center gap-4 rounded-[1.75rem] bg-ink p-7 text-white"
+            >
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-amber-500 text-ink">
+                <Mail className="h-7 w-7" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-xs font-bold uppercase tracking-[0.16em] text-white/55">Email Nikolas</span>
+                <span className="mt-1 block break-all text-lg font-bold">{EMAIL}</span>
+              </span>
+              <ArrowRight className="ml-auto h-5 w-5 shrink-0 text-amber-400" />
             </a>
+            <ul className="mt-8 space-y-3 text-muted-foreground">
+              {[
+                "A link to your current site, if you have one",
+                "What you sell, and who you sell it to",
+                "The one thing you most want the site to fix",
+              ].map((t) => (
+                <li key={t} className="flex gap-3">
+                  <Check className="mt-0.5 h-5 w-5 shrink-0 text-accent" /> {t}
+                </li>
+              ))}
+            </ul>
           </div>
-        </Reveal>
-
-        <Reveal delay={0.1}>
-          <form
-            id="project-form"
-            onSubmit={(e) => {
-              e.preventDefault();
-              const fields = new FormData(e.currentTarget);
-              const message = [
-                `Name: ${String(fields.get("name") ?? "")}`,
-                `Email: ${String(fields.get("email") ?? "")}`,
-                `Service: ${String(fields.get("service") ?? "")}`,
-                `Timeline: ${String(fields.get("timeline") ?? "")}`,
-                `Project: ${String(fields.get("description") ?? "")}`,
-              ].join("\n");
-              window.location.href = `${EMAIL_URL}?subject=${encodeURIComponent("Project enquiry")}&body=${encodeURIComponent(message)}`;
-            }}
-            className="glass p-6 md:p-8"
-          >
-              <div className="space-y-5">
-                <Field label="Full Name">
-                  <input required name="name" type="text" className={inputCls} placeholder="Your name" />
-                </Field>
-                <Field label="Email Address">
-                  <input required name="email" type="email" className={inputCls} placeholder="you@company.com" />
-                </Field>
-                <div className="grid gap-5 md:grid-cols-2">
-                  <Field label="Service Needed">
-                    <select required name="service" className={inputCls} defaultValue="">
-                      <option value="" disabled>Select a service</option>
-                      <option>Web Design</option>
-                      <option>Website Redesign</option>
-                      <option>Odoo Development</option>
-                      <option>AI Automation</option>
-                      <option>eCommerce</option>
-                      <option>Other</option>
-                    </select>
-                  </Field>
-                  <Field label="Ideal Timeline">
-                    <select required name="timeline" className={inputCls} defaultValue="">
-                      <option value="" disabled>Select a timeline</option>
-                      <option>As soon as possible</option>
-                      <option>Within a month</option>
-                      <option>In 1-3 months</option>
-                      <option>Just exploring for now</option>
-                    </select>
-                  </Field>
-                </div>
-                <Field label="Project Description">
-                  <textarea required name="description" rows={5} className={inputCls} placeholder="Tell us what you’d like to improve and any important details." />
-                </Field>
-                <button type="submit" className="btn-primary w-full justify-center">
-                  Continue by email <Send size={16} />
-                </button>
-                <p className="text-center text-xs text-muted-foreground">
-                  Email only · replies within 24 hours
-                </p>
-              </div>
+          <form onSubmit={submit} className="rounded-[2rem] bg-white p-7 ring-1 ring-border sm:p-9">
+            <h2 className="text-2xl font-bold text-foreground">Draft your email</h2>
+            <p className="mt-2 leading-relaxed text-muted-foreground">
+              Fill this in and it opens in your email app, ready to send to me. Nothing is stored on this site.
+            </p>
+            <div className="mt-7 grid gap-5 sm:grid-cols-2">
+              <label className="block">
+                <span className="mb-2 block text-sm font-semibold text-foreground">Your name</span>
+                <input required value={form.name} onChange={set("name")} className={inputClass} placeholder="Your name" />
+              </label>
+              <label className="block">
+                <span className="mb-2 block text-sm font-semibold text-foreground">Business name</span>
+                <input required value={form.business} onChange={set("business")} className={inputClass} placeholder="Your business" />
+              </label>
+            </div>
+            <label className="mt-5 block">
+              <span className="mb-2 block text-sm font-semibold text-foreground">Current website, if any</span>
+              <input value={form.website} onChange={set("website")} className={inputClass} placeholder="https://" inputMode="url" />
+            </label>
+            <label className="mt-5 block">
+              <span className="mb-2 block text-sm font-semibold text-foreground">What would you like help with?</span>
+              <textarea
+                required
+                rows={6}
+                value={form.message}
+                onChange={set("message")}
+                className={inputClass}
+                placeholder="A few honest lines are plenty."
+              />
+            </label>
+            <button type="submit" className="btn btn-primary mt-7 w-full sm:w-auto">
+              <Send className="h-4 w-4" /> Open in my email app
+            </button>
           </form>
-        </Reveal>
+        </div>
       </section>
-    </div>
-  );
-}
-
-const inputCls =
-  "w-full rounded-xl border border-[rgba(79,142,247,0.25)] bg-[rgba(255,255,255,0.04)] px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none transition focus:border-[#4F8EF7] focus:ring-2 focus:ring-[#4F8EF7]/30";
-
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <label className="block">
-      <span className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-muted-foreground">{label}</span>
-      {children}
-    </label>
+      <section className="bg-surface-2/60 py-20 sm:py-24">
+        <div className="wrap max-w-5xl">
+          <SectionHead center eyebrow="Questions" title="Before you write" />
+          <Faq limit={4} />
+        </div>
+      </section>
+    </>
   );
 }
