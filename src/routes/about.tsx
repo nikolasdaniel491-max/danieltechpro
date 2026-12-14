@@ -58,7 +58,7 @@ function AboutPage() {
               copy="When you email the studio, you are writing to me. I will look at your site, tell you what I would change first, and quote clearly before any work starts."
             />
             <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-              Recent conversations have taken me from a fashion store in New York to a food hub in Lagos and a cupcake business in Houston. Different trades, same problem. Good businesses that are harder to choose online than they should be.
+              Recent conversations include a food hub in Lagos and a cupcake business in Houston. Different trades, same problem. Good businesses that are harder to choose online than they should be.
             </p>
           </div>
           <div className="space-y-5">
