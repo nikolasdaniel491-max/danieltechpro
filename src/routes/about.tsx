@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import PlatformMarquee from "@/components/PlatformMarquee";
+import { CollageVisual, IMAGES } from "@/components/Visuals";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -76,6 +77,9 @@ function About() {
 
       <section className="mx-auto max-w-6xl px-6 py-16">
         <Reveal>
+          <div className="pb-16 pt-2">
+            <CollageVisual main={IMAGES.coding} mainAlt="Building a website on a laptop" small={IMAGES.planning} smallAlt="Planning a project with sticky notes" badge="Design · Build · Grow" />
+          </div>
           <h2 className="text-center font-display text-3xl font-bold md:text-4xl">My Toolkit</h2>
         </Reveal>
         <Reveal delay={0.1}>
