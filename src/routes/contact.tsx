@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Check, Mail, Send } from "lucide-react";
-import { EMAIL } from "@/components/SiteChrome";
+import { BOOK_CALL_HREF, EMAIL } from "@/components/SiteChrome";
 import { Faq, IMAGES, PageHero, SectionHead } from "@/components/Sections";
 
 export const Route = createFileRoute("/contact")({
@@ -45,7 +45,7 @@ function ContactPage() {
     <>
       <PageHero
         eyebrow="Contact"
-        title="Start with a short email."
+        title="Book a call or start with a short email."
         copy="Tell me about your business and what your website should do better. I read every message myself and reply personally."
         image={IMAGES.heroSmall}
         imageAlt="A customer paying at a small business counter"
@@ -54,10 +54,12 @@ function ContactPage() {
         <div className="wrap grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <SectionHead
-              eyebrow="Email only"
+              eyebrow="Book a call or email"
               title="One inbox. One person."
-              copy="No call centre and no ticket queue. Your email comes straight to me."
-            />
+              copy="Prefer to talk first? Book a call by email, or write directly. Your email comes straight to me, with no ticket queue."
+          />
+          <a href={BOOK_CALL_HREF} className="btn btn-primary mt-8">Book a call</a>
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">The button opens an email ready to complete with your name, business, website, what you want help with, and your preferred day, time and timezone.</p>
             <a
               href={`mailto:${EMAIL}`}
               className="lift mt-9 flex items-center gap-4 rounded-[1.75rem] bg-ink p-7 text-white"
