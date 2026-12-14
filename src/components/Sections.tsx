@@ -190,7 +190,7 @@ export function Engagements({ dark = true }: { dark?: boolean }) {
           className={`lift overflow-hidden rounded-[1.75rem] ${dark ? "bg-white/[0.06] ring-1 ring-white/10" : "bg-white shadow-sm ring-1 ring-border"}`}
         >
           <div className="img-zoom relative">
-            <img src={e.image} alt={e.alt} loading="lazy" className="h-64 w-full object-cover" />
+            <img src={e.image} alt={e.alt} loading="lazy" decoding="async" className="h-64 w-full object-cover" />
             <span className="chip absolute left-4 top-4 bg-ink/85 text-white backdrop-blur">
               <MapPin className="h-3.5 w-3.5 text-amber-400" /> {e.place}
             </span>
@@ -200,7 +200,7 @@ export function Engagements({ dark = true }: { dark?: boolean }) {
             <h3 className={`mt-3 text-2xl font-bold ${dark ? "text-white" : "text-foreground"}`}>{e.name}</h3>
             <p className={`mt-3 leading-relaxed ${dark ? "text-white/70" : "text-muted-foreground"}`}>{e.copy}</p>
             <p className={`mt-5 border-t pt-4 text-sm leading-relaxed ${dark ? "border-white/10 text-white/55" : "border-border text-muted-foreground"}`}>
-              {e.status}{e.link ? (<a href={e.link} target="_blank" rel="noreferrer" className="mt-3 flex items-center gap-1.5 font-semibold text-amber-400 hover:text-amber-300">Visit site <ArrowUpRight className="h-4 w-4" /></a>) : null}
+              {e.status}{e.link ? (<a href={e.link} target="_blank" rel="noreferrer" aria-label={`Visit the ${e.name} website`} className="mt-3 flex items-center gap-1.5 font-semibold text-amber-400 hover:text-amber-300">Visit site <ArrowUpRight className="h-4 w-4" /></a>) : null}
             </p>
           </div>
         </article>
@@ -224,7 +224,7 @@ export function Concepts() {
       {CONCEPTS.map((c) => (
         <article key={c.title} className="lift group overflow-hidden rounded-[1.75rem] bg-white ring-1 ring-border">
           <div className="img-zoom relative">
-            <img src={c.image} alt={c.alt} loading="lazy" className="h-52 w-full object-cover" />
+            <img src={c.image} alt={c.alt} loading="lazy" decoding="async" className="h-52 w-full object-cover" />
             <span className="chip absolute left-4 top-4 bg-white/90 text-foreground">Illustrative concept</span>
           </div>
           <div className="p-6">
