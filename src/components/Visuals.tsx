@@ -3,21 +3,21 @@
    Concept imagery is illustrative design direction, never presented as client work. */
 
 const u = (id: string, w: number) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
+  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=75`;
 
 export const IMAGES = {
-  webDesign: u("photo-1467232004584-a241de8bcf5d", 1200),
-  dashboard: u("photo-1551288049-bebda4e38f71", 900),
-  salon: u("photo-1560066984-138dadb4c035", 900),
-  restaurant: u("photo-1517248135467-4c7edcad34c4", 900),
-  store: u("photo-1441986300917-64674bd600d8", 900),
-  cafe: u("photo-1554118811-1e0d58224f24", 900),
-  checkout: u("photo-1556740738-b6a63e27c4df", 900),
-  planning: u("photo-1552664730-d307ca884978", 900),
-  barber: u("photo-1503951914875-452162b0f3f1", 900),
-  coding: u("photo-1498050108023-c5249f4df085", 900),
-  mobile: u("photo-1551650975-87deedd944c3", 900),
-  wireframe: u("photo-1581291518857-4e27b48ff24e", 900),
+  webDesign: u("photo-1467232004584-a241de8bcf5d", 900),
+  dashboard: u("photo-1551288049-bebda4e38f71", 800),
+  salon: u("photo-1560066984-138dadb4c035", 800),
+  restaurant: u("photo-1517248135467-4c7edcad34c4", 800),
+  store: u("photo-1441986300917-64674bd600d8", 800),
+  cafe: u("photo-1554118811-1e0d58224f24", 800),
+  checkout: u("photo-1556740738-b6a63e27c4df", 800),
+  planning: u("photo-1552664730-d307ca884978", 800),
+  barber: u("photo-1503951914875-452162b0f3f1", 800),
+  coding: u("photo-1498050108023-c5249f4df085", 800),
+  mobile: u("photo-1551650975-87deedd944c3", 800),
+  wireframe: u("photo-1581291518857-4e27b48ff24e", 800),
 };
 
 /* Images matched to the five homepage services, in order:
@@ -58,7 +58,7 @@ export function HeroVisual() {
             src={IMAGES.webDesign}
             alt="A modern small-business website being designed on a laptop"
             className="absolute inset-0 h-full w-full object-cover"
-            loading="eager"
+            loading="eager" fetchPriority="high"
             decoding="async"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#07101f]/85 via-transparent to-transparent" />
@@ -254,7 +254,7 @@ export function PageBanner({
             src={src}
             alt={alt}
             className="absolute inset-0 h-full w-full object-cover"
-            loading="eager"
+            loading="eager" fetchPriority="high"
             decoding="async"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#07101f]/85 via-[#07101f]/30 to-transparent" />
