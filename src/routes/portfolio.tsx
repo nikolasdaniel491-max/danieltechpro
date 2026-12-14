@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Mail } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import { IMAGES, PageBanner, ShowcaseSection } from "@/components/Visuals";
 
 const EMAIL_URL = "mailto:nikolasdaniel491@gmail.com";
 
@@ -31,6 +32,9 @@ function Portfolio() {
         </Reveal>
       </section>
 
+      <div className="pb-14">
+        <PageBanner src={IMAGES.restaurant} alt="Warm restaurant interior with set tables" caption="Real redesigns, shown honestly — verified work first, concept directions below." />
+      </div>
       <section className="mx-auto max-w-5xl px-6 pb-20">
         <Reveal>
           <article className="border-y border-border py-10 md:py-14">
@@ -44,6 +48,7 @@ function Portfolio() {
         </Reveal>
       </section>
 
+      <ShowcaseSection title="Concept directions for local businesses" intro="Illustrative design directions for the kinds of businesses Daniel Digital Studio redesigns for. Verified case studies are added above as project evidence is confirmed." />
       <section className="mx-auto max-w-4xl px-6 pb-24 text-center">
         <Reveal>
           <h2 className="font-display text-3xl font-bold md:text-4xl">Want your website to work harder?</h2>
