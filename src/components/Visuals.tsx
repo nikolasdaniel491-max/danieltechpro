@@ -316,3 +316,5 @@ export function CollageVisual({
     </div>
   );
 }
+
+export const EMAIL = "nikolasdaniel491@gmail.com";
