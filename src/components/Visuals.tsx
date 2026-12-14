@@ -62,7 +62,7 @@ export function HeroVisual() {
             decoding="async"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#07101f]/85 via-transparent to-transparent" />
-          <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-end justify-between gap-3">
+          <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-end justify-between gap-3 sm:pl-64">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-teal-300">
                 Website redesign
