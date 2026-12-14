@@ -1,10 +1,10 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ArrowRight, MessageCircle } from "lucide-react";
+import { Menu, X, ArrowRight, Mail } from "lucide-react";
 import Chatbot from "./Chatbot";
 
-const WHATSAPP_URL = "https://wa.me/2349036870131";
+const EMAIL_URL = "mailto:nikolasdaniel491@gmail.com";
 
 const NAV = [
   { to: "/", label: "Home" },
@@ -50,15 +50,15 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
           </nav>
 
           <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="WhatsApp Daniel Digital Studio at +234 903 687 0131"
+            href={EMAIL_URL}
+             
+             
+            aria-label="Email Daniel Digital Studio at nikolasdaniel491@gmail.com"
             className="btn-ghost shrink-0 px-3 text-sm sm:px-4"
           >
-            <MessageCircle size={16} />
-            <span className="hidden sm:inline">WhatsApp</span>
-            <span className="hidden lg:inline">+234 903 687 0131</span>
+            <Mail size={16} />
+            <span className="hidden sm:inline">Email</span>
+            <span className="hidden lg:inline">nikolasdaniel491@gmail.com</span>
           </a>
 
           <button
@@ -136,7 +136,7 @@ function Footer() {
         <div>
           <h4 className="text-sm font-semibold uppercase tracking-wider text-[#4F8EF7]">Contact</h4>
           <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-            <li><a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="hover:text-foreground">WhatsApp · +234 903 687 0131</a></li>
+            <li><a href={EMAIL_URL}     className="hover:text-foreground">Email · nikolasdaniel491@gmail.com</a></li>
             <li><Link to="/contact" className="hover:text-foreground">Project enquiry form</Link></li>
           </ul>
         </div>
