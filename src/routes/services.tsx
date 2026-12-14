@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowRight, Globe, Cog, Bot, ShoppingCart, Palette, TrendingUp, Check, Plus, Minus, MessageCircle } from "lucide-react";
+import { ArrowRight, Globe, Cog, Bot, ShoppingCart, Palette, TrendingUp, Check, Plus, Minus, Mail } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import Reveal from "@/components/Reveal";
 
@@ -141,7 +141,7 @@ function WebsiteRedesign() {
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a href="https://wa.me/2349036870131" target="_blank" rel="noreferrer" className="btn-primary">
-                <MessageCircle size={16} /> Get a Free Redesign Audit
+                <Mail size={16} /> Get a Free Redesign Audit
               </a>
               <a href="/contact#project-form" className="text-sm font-semibold text-foreground/80 underline-offset-4 hover:text-foreground hover:underline">
                 Use the contact form
@@ -232,7 +232,7 @@ function FAQ() {
         })}
       </div>
       <div className="mt-12 text-center">
-          <a href="https://wa.me/2349036870131" target="_blank" rel="noreferrer" className="btn-primary"><MessageCircle size={16} /> WhatsApp Nikolas Daniel</a>
+          <a href="mailto:nikolasdaniel491@gmail.com" className="btn-primary"><Mail size={16} /> Email Nikolas Daniel</a>
       </div>
     </section>
   );
