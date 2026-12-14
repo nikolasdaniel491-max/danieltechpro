@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Mail, Send } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import { IMAGES, PageBanner } from "@/components/Visuals";
 
 const EMAIL_URL = "mailto:nikolasdaniel491@gmail.com";
 
@@ -36,6 +37,9 @@ function Contact() {
         </Reveal>
       </section>
 
+      <div className="pb-12">
+        <PageBanner src={IMAGES.cafe} alt="A welcoming café interior" caption="Tell me about your business — I reply by email, usually within 24 hours." />
+      </div>
       <section className="mx-auto grid max-w-6xl gap-8 px-6 pb-12 md:grid-cols-[1fr_1.4fr]">
         <Reveal>
           <div className="space-y-4">
@@ -62,7 +66,7 @@ function Contact() {
                 `Name: ${String(fields.get("name") ?? "")}`,
                 `Email: ${String(fields.get("email") ?? "")}`,
                 `Service: ${String(fields.get("service") ?? "")}`,
-                `Budget: ${String(fields.get("budget") ?? "")}`,
+                `Timeline: ${String(fields.get("timeline") ?? "")}`,
                 `Project: ${String(fields.get("description") ?? "")}`,
               ].join("\n");
               window.location.href = `${EMAIL_URL}?subject=${encodeURIComponent("Project enquiry")}&body=${encodeURIComponent(message)}`;
@@ -88,13 +92,13 @@ function Contact() {
                       <option>Other</option>
                     </select>
                   </Field>
-                  <Field label="Project Budget">
-                    <select required name="budget" className={inputCls} defaultValue="">
-                      <option value="" disabled>Select budget</option>
-                      <option>Under $500</option>
-                      <option>$500–$1,000</option>
-                      <option>$1,000–$5,000</option>
-                      <option>$5,000+</option>
+                  <Field label="Ideal Timeline">
+                    <select required name="timeline" className={inputCls} defaultValue="">
+                      <option value="" disabled>Select a timeline</option>
+                      <option>As soon as possible</option>
+                      <option>Within a month</option>
+                      <option>In 1-3 months</option>
+                      <option>Just exploring for now</option>
                     </select>
                   </Field>
                 </div>
@@ -105,7 +109,7 @@ function Contact() {
                   Continue by email <Send size={16} />
                 </button>
                 <p className="text-center text-xs text-muted-foreground">
-                  50+ projects delivered · 30+ happy clients · replies within 24 hours
+                  Email only · replies within 24 hours
                 </p>
               </div>
           </form>
