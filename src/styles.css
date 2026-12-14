@@ -105,3 +105,33 @@
     html { scroll-behavior: auto; }
   }
 }
+
+
+/* Professional polish pass */
+@layer base {
+  body { line-height: 1.6; overflow-x: clip; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  a, button, summary, input, textarea { -webkit-tap-highlight-color: transparent; }
+  :focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  img { height: auto; }
+}
+@layer components {
+  .btn { min-height: 3rem; line-height: 1.2; text-align: center; }
+  .btn:active { transform: translateY(0); }
+  .wrap { width: min(80rem, 100% - 2rem); }
+  @media (min-width: 640px) {
+    .wrap { width: min(80rem, 100% - 3rem); }
+  }
+  .skip-link {
+    position: absolute; left: 1rem; top: -4rem; z-index: 60;
+    background: #f59e0b; color: #101623; font-weight: 700;
+    padding: 0.75rem 1.25rem; border-radius: 999px;
+    transition: top .2s ease;
+  }
+  .skip-link:focus { top: 1rem; }
+}
