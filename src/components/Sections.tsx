@@ -13,23 +13,23 @@ import {
 } from "lucide-react";
 import { EMAIL } from "./Visuals"; import { BOOK_CALL_HREF } from "./SiteChrome";
 
-const img = (id: string, w = 1200) =>
-  `https://images.unsplash.com/${id}?q=80&w=${w}&auto=format&fit=crop`;
+const img = (id: string, w = 800) =>
+  `https://images.unsplash.com/${id}?q=75&w=${w}&auto=format&fit=crop`;
 
 export const IMAGES = {
-  hero: img("photo-1497366216548-37526070297c", 1400),
-  heroSmall: img("photo-1556740738-b6a63e27c4df", 800),
-  about: img("photo-1522071820081-009f0129c71c", 1200),
-  desk: img("photo-1499951360447-b19be8fe80f5", 1200),
-  shop: img("photo-1441986300917-64674bd600d8", 1200),
-  food: img("photo-1542838132-92c53300491e", 1200),
-  cupcake: img("photo-1486427944299-d1955d23e34d", 1200),
-  salon: img("photo-1560066984-138dadb4c035", 1000),
-  restaurant: img("photo-1517248135467-4c7edcad34c4", 1000),
-  bakery: img("photo-1509440159596-0249088772ff", 1000),
-  clinic: img("photo-1622253692010-333f2da6031d", 1000),
-  trades: img("photo-1504307651254-35680f356dfd", 1000),
-  cafe: img("photo-1554118811-1e0d58224f24", 1000),
+  hero: img("photo-1497366216548-37526070297c", 1200),
+  heroSmall: img("photo-1556740738-b6a63e27c4df", 600),
+  about: img("photo-1522071820081-009f0129c71c", 900),
+  desk: img("photo-1499951360447-b19be8fe80f5", 900),
+  shop: img("photo-1441986300917-64674bd600d8", 900),
+  food: img("photo-1542838132-92c53300491e", 800),
+  cupcake: img("photo-1486427944299-d1955d23e34d", 800),
+  salon: img("photo-1560066984-138dadb4c035", 800),
+  restaurant: img("photo-1517248135467-4c7edcad34c4", 800),
+  bakery: img("photo-1509440159596-0249088772ff", 800),
+  clinic: img("photo-1622253692010-333f2da6031d", 800),
+  trades: img("photo-1504307651254-35680f356dfd", 800),
+  cafe: img("photo-1554118811-1e0d58224f24", 800),
 };
 
 export function SectionHead({
@@ -171,7 +171,7 @@ export const ENGAGEMENTS: Array<Record<string, string>> = [
     status: "Ideas shared. I am not claiming they were implemented or that they produced results.",
   },
   {
-    name: "Laughs n Crafts", place: "Colorado", kind: "Website work", link: "https://laughsncrafts.com", image: img("photo-1452860606245-08befc0ff44b", 1200), alt: "Colourful craft materials on a table", copy: "Art and craft classes hosted with small local businesses across Colorado. The site lists upcoming classes, private classes and products to shop.", status: "Selected website work. Visit the live site to see it." },   { name: "Tong + Evan", place: "Wedding website", kind: "Website work", link: "https://www.evandavidlin.com/", image: img("photo-1519741497674-611481863552", 1200), alt: "A couple holding hands on their wedding day", copy: "A wedding website for Tong and Evan, with their story, travel and accommodation details, activities, registry and guest questions in one place.", status: "Selected website work. Visit the live site to see it." },   { name: "Empower Family Therapy", place: "Oak Park and Chicago", kind: "Website work", link: "https://empowerfamilytherapy.com/", image: img("photo-1511895426328-dc8714191300", 1200), alt: "A family spending time together at home", copy: "A therapy practice for couples, kids, teens and families, with in person sessions in Oak Park and Chicago and virtual sessions further afield.", status: "Selected website work. Visit the live site to see it." },   { name: "Evolve Healing Institute", place: "Sunshine Coast, Australia", kind: "Website work", link: "https://www.evolvehealing.net/", image: img("photo-1544161515-4ab6ce6db874", 1200), alt: "A calm spa setting with stones and towels", copy: "Online crystal and energy healing courses, including certified practitioner training, plus a shop for crystals and course materials.", status: "Selected website work. Visit the live site to see it." },   { name: "Cupcake and a Smile",
+    name: "Laughs n Crafts", place: "Colorado", kind: "Website work", link: "https://laughsncrafts.com", image: img("photo-1452860606245-08befc0ff44b", 800), alt: "Colourful craft materials on a table", copy: "Art and craft classes hosted with small local businesses across Colorado. The site lists upcoming classes, private classes and products to shop.", status: "Selected website work. Visit the live site to see it." },   { name: "Tong + Evan", place: "Wedding website", kind: "Website work", link: "https://www.evandavidlin.com/", image: img("photo-1519741497674-611481863552", 800), alt: "A couple holding hands on their wedding day", copy: "A wedding website for Tong and Evan, with their story, travel and accommodation details, activities, registry and guest questions in one place.", status: "Selected website work. Visit the live site to see it." },   { name: "Empower Family Therapy", place: "Oak Park and Chicago", kind: "Website work", link: "https://empowerfamilytherapy.com/", image: img("photo-1511895426328-dc8714191300", 800), alt: "A family spending time together at home", copy: "A therapy practice for couples, kids, teens and families, with in person sessions in Oak Park and Chicago and virtual sessions further afield.", status: "Selected website work. Visit the live site to see it." },   { name: "Evolve Healing Institute", place: "Sunshine Coast, Australia", kind: "Website work", link: "https://www.evolvehealing.net/", image: img("photo-1544161515-4ab6ce6db874", 800), alt: "A calm spa setting with stones and towels", copy: "Online crystal and energy healing courses, including certified practitioner training, plus a shop for crystals and course materials.", status: "Selected website work. Visit the live site to see it." },   { name: "Cupcake and a Smile",
     place: "Houston",
     kind: "Ideas requested by the owner",
     image: IMAGES.cupcake,
@@ -268,7 +268,7 @@ export function Process() {
 
 const FEEDBACK = [
   {
-    name: "Laughs n Crafts", place: "Colorado", kind: "Website work", link: "https://laughsncrafts.com", image: img("photo-1452860606245-08befc0ff44b", 1200), alt: "Colourful craft materials on a table", copy: "Art and craft classes hosted with small local businesses across Colorado. The site lists upcoming classes, private classes and products to shop.", status: "Selected website work. Visit the live site to see it." },   { name: "Tong + Evan", place: "Wedding website", kind: "Website work", link: "https://www.evandavidlin.com/", image: img("photo-1519741497674-611481863552", 1200), alt: "A couple holding hands on their wedding day", copy: "A wedding website for Tong and Evan, with their story, travel and accommodation details, activities, registry and guest questions in one place.", status: "Selected website work. Visit the live site to see it." },   { name: "Empower Family Therapy", place: "Oak Park and Chicago", kind: "Website work", link: "https://empowerfamilytherapy.com/", image: img("photo-1511895426328-dc8714191300", 1200), alt: "A family spending time together at home", copy: "A therapy practice for couples, kids, teens and families, with in person sessions in Oak Park and Chicago and virtual sessions further afield.", status: "Selected website work. Visit the live site to see it." },   { name: "Evolve Healing Institute", place: "Sunshine Coast, Australia", kind: "Website work", link: "https://www.evolvehealing.net/", image: img("photo-1544161515-4ab6ce6db874", 1200), alt: "A calm spa setting with stones and towels", copy: "Online crystal and energy healing courses, including certified practitioner training, plus a shop for crystals and course materials.", status: "Selected website work. Visit the live site to see it." },   { name: "Cupcake and a Smile",
+    name: "Laughs n Crafts", place: "Colorado", kind: "Website work", link: "https://laughsncrafts.com", image: img("photo-1452860606245-08befc0ff44b", 800), alt: "Colourful craft materials on a table", copy: "Art and craft classes hosted with small local businesses across Colorado. The site lists upcoming classes, private classes and products to shop.", status: "Selected website work. Visit the live site to see it." },   { name: "Tong + Evan", place: "Wedding website", kind: "Website work", link: "https://www.evandavidlin.com/", image: img("photo-1519741497674-611481863552", 800), alt: "A couple holding hands on their wedding day", copy: "A wedding website for Tong and Evan, with their story, travel and accommodation details, activities, registry and guest questions in one place.", status: "Selected website work. Visit the live site to see it." },   { name: "Empower Family Therapy", place: "Oak Park and Chicago", kind: "Website work", link: "https://empowerfamilytherapy.com/", image: img("photo-1511895426328-dc8714191300", 800), alt: "A family spending time together at home", copy: "A therapy practice for couples, kids, teens and families, with in person sessions in Oak Park and Chicago and virtual sessions further afield.", status: "Selected website work. Visit the live site to see it." },   { name: "Evolve Healing Institute", place: "Sunshine Coast, Australia", kind: "Website work", link: "https://www.evolvehealing.net/", image: img("photo-1544161515-4ab6ce6db874", 800), alt: "A calm spa setting with stones and towels", copy: "Online crystal and energy healing courses, including certified practitioner training, plus a shop for crystals and course materials.", status: "Selected website work. Visit the live site to see it." },   { name: "Cupcake and a Smile",
     place: "Houston",
     copy: "Owner Sharndell Carr reached out and asked for ideas. That request led to suggestions for a catering page, direct enquiries, and Google visibility.",
     note: "A conversation, not a testimonial.",
