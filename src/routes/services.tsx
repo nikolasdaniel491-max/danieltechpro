@@ -3,6 +3,7 @@ import { useState } from "react";
 import { ArrowRight, Globe, Cog, Bot, ShoppingCart, Palette, TrendingUp, Check, Plus, Minus, Mail } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import Reveal from "@/components/Reveal";
+import { IMAGES, PageBanner, ProcessVisual } from "@/components/Visuals";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -55,6 +56,9 @@ function Services() {
         </Reveal>
       </section>
 
+      <div className="pb-14">
+        <PageBanner src={IMAGES.webDesign} alt="A modern small-business website being designed on a laptop" caption="Premium-looking websites, with the next step obvious on every screen." />
+      </div>
       <section className="mx-auto max-w-6xl px-6 pb-24">
         <Reveal>
           <div className="glass card-hover grid gap-6 p-7 md:grid-cols-[auto_1fr_auto] md:items-center">
@@ -79,7 +83,11 @@ function Services() {
         <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((s, i) => (
             <Reveal key={s.title} delay={i * 0.06}>
-              <div className="glass card-hover flex h-full flex-col p-7">
+              <div className="glass card-hover group flex h-full flex-col overflow-hidden p-7">
+                <div className="relative -mx-7 -mt-7 mb-6 aspect-[16/9] overflow-hidden">
+                  <img src={[IMAGES.dashboard, IMAGES.coding, IMAGES.store, IMAGES.wireframe, IMAGES.planning][i]} alt={s.title} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#07101f]/70 via-transparent to-transparent" />
+                </div>
                 <div className="grid h-14 w-14 place-items-center rounded-xl bg-gradient-to-br from-[#4F8EF7]/20 to-[#6C63FF]/20 text-[#4F8EF7]">
                   <s.icon size={24} />
                 </div>
@@ -166,8 +174,8 @@ function WebsiteRedesign() {
                   <p className="mt-3 max-w-xs text-xs leading-relaxed text-muted-foreground">Clear message. Easy navigation. A direct path to get in touch.</p>
                   <span className="mt-5 inline-flex rounded-md bg-primary px-3 py-2 text-[11px] font-semibold text-primary-foreground">Book a call</span>
                 </div>
-                <div className="grid h-28 w-28 place-items-center rounded-lg border border-primary/20 bg-surface text-center text-[10px] font-semibold text-muted-foreground sm:h-32 sm:w-32">
-                  Fast on<br />every screen
+                <div className="relative h-28 w-28 overflow-hidden rounded-lg border border-primary/20 bg-surface text-center text-[10px] font-semibold text-muted-foreground sm:h-32 sm:w-32">
+                  <img src={IMAGES.mobile} alt="Mobile website design on a phone" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
                 </div>
               </div>
             </div>
@@ -190,7 +198,10 @@ const FAQS = [
 function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section className="mx-auto max-w-4xl px-6 pb-24">
+    <section className="mx-auto max-w-6xl px-6 pb-24">
+      <div className="pb-20">
+        <ProcessVisual />
+      </div>
       <Reveal>
         <div className="text-center">
           <p className="text-sm uppercase tracking-[0.25em] text-[#4F8EF7]">FAQ</p>
