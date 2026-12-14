@@ -162,15 +162,6 @@ export function ServicesList({ limit }: { limit?: number }) {
 
 export const ENGAGEMENTS = [
   {
-    name: "House of Jeremiah",
-    place: "New York",
-    kind: "Redesign direction",
-    image: IMAGES.shop,
-    alt: "Clothing rails inside a bright fashion store",
-    copy: "I created a redesign direction for the store. The owner reviewed it, liked where it was heading, and we talked through the next steps. That includes putting it live and connecting selling and checkout.",
-    status: "Direction reviewed. Launch and checkout are next steps, not done yet.",
-  },
-  {
     name: "EbonyKc Food Hub",
     place: "Lagos",
     kind: "Sales ideas shared",
@@ -192,14 +183,14 @@ export const ENGAGEMENTS = [
 
 export function Engagements({ dark = true }: { dark?: boolean }) {
   return (
-    <div className="mt-14 grid gap-6 md:grid-cols-3">
+    <div className="mt-14 grid gap-6 md:grid-cols-2">
       {ENGAGEMENTS.map((e) => (
         <article
           key={e.name}
           className={`lift overflow-hidden rounded-[1.75rem] ${dark ? "bg-white/[0.06] ring-1 ring-white/10" : "bg-white shadow-sm ring-1 ring-border"}`}
         >
           <div className="img-zoom relative">
-            <img src={e.image} alt={e.alt} loading="lazy" className="h-56 w-full object-cover" />
+            <img src={e.image} alt={e.alt} loading="lazy" className="h-64 w-full object-cover" />
             <span className="chip absolute left-4 top-4 bg-ink/85 text-white backdrop-blur">
               <MapPin className="h-3.5 w-3.5 text-amber-400" /> {e.place}
             </span>
@@ -277,12 +268,6 @@ export function Process() {
 
 const FEEDBACK = [
   {
-    name: "House of Jeremiah",
-    place: "New York",
-    copy: "The owner reviewed the redesign direction I created and liked where it was heading. We then discussed the next steps to put it live and connect selling and checkout.",
-    note: "Shared as a summary, not a quote.",
-  },
-  {
     name: "Cupcake and a Smile",
     place: "Houston",
     copy: "Owner Sharndell Carr reached out and asked for ideas. That request led to suggestions for a catering page, direct enquiries, and Google visibility.",
@@ -298,7 +283,7 @@ const FEEDBACK = [
 
 export function Feedback() {
   return (
-    <div className="mt-14 grid gap-6 md:grid-cols-3">
+    <div className="mt-14 grid gap-6 md:grid-cols-2">
       {FEEDBACK.map((f) => (
         <figure key={f.name} className="lift flex flex-col rounded-[1.75rem] bg-white p-7 ring-1 ring-border">
           <span className="display text-5xl leading-none text-amber-500">&ldquo;</span>
