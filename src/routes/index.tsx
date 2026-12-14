@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Check, Mail, MapPin, Sparkles } from "lucide-react";
-import { CtaBand, EMAIL } from "@/components/SiteChrome";
+import { BOOK_CALL_HREF, CtaBand, EMAIL } from "@/components/SiteChrome";
 import {
   Concepts,
   Engagements,
@@ -56,7 +56,7 @@ function Hero() {
             I redesign small business websites so they read clearly, load well on phones, and give visitors one obvious next step. No jargon. No inflated promises.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <a href={`mailto:${EMAIL}`} className="btn btn-primary">
+            <a href={BOOK_CALL_HREF} className="btn btn-primary">Book a call</a><a href={`mailto:${EMAIL}`} className="btn btn-outline-light">
               <Mail className="h-4 w-4" /> Email Nikolas
             </a>
             <Link to="/portfolio" className="btn btn-outline-light">
