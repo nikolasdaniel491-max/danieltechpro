@@ -12,6 +12,7 @@ import {
   Wrench,
 } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import { HeroVisual, ProcessVisual, SERVICE_IMAGES, ShowcaseSection } from "@/components/Visuals";
 
 const EMAIL_URL =
   "mailto:nikolasdaniel491@gmail.com?subject=Free%20website%20audit";
@@ -133,6 +134,9 @@ function HomePage() {
             specific ideas for your website.
           </p>
         </Reveal>
+        <div className="mx-auto mt-16 max-w-4xl text-left">
+          <HeroVisual />
+        </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-8">
@@ -147,7 +151,11 @@ function HomePage() {
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service, index) => (
             <Reveal key={service.title} delay={index * 0.07}>
-              <article className="glass card-hover h-full rounded-3xl p-7">
+              <article className="glass card-hover group h-full overflow-hidden rounded-3xl p-7">
+                <div className="relative -mx-7 -mt-7 mb-6 aspect-[16/9] overflow-hidden">
+                  <img src={SERVICE_IMAGES[index]} alt={service.title} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#07101f]/70 via-transparent to-transparent" />
+                </div>
                 <service.icon className="h-7 w-7 text-primary" />
                 <h3 className="mt-5 font-display text-2xl font-semibold">
                   {service.title}
@@ -180,6 +188,8 @@ function HomePage() {
         </div>
       </section>
 
+      <ShowcaseSection />
+
       <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-8">
         <Reveal>
           <p className="text-center text-xs font-semibold uppercase tracking-[0.25em] text-primary">
@@ -193,6 +203,9 @@ function HomePage() {
             at your website and clear next steps you can actually use.
           </p>
         </Reveal>
+        <div className="mt-12">
+          <ProcessVisual />
+        </div>
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           {steps.map((step, index) => (
             <Reveal key={step.title} delay={index * 0.07}>
