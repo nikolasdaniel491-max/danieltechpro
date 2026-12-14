@@ -160,7 +160,7 @@ export function ServicesList({ limit }: { limit?: number }) {
   );
 }
 
-export const ENGAGEMENTS = [
+export const ENGAGEMENTS: Array<Record<string, string>> = [
   {
     name: "EbonyKc Food Hub",
     place: "Lagos",
@@ -171,7 +171,7 @@ export const ENGAGEMENTS = [
     status: "Ideas shared. I am not claiming they were implemented or that they produced results.",
   },
   {
-    name: "Cupcake and a Smile",
+    name: "Laughs n Crafts", place: "Colorado", kind: "Website work", link: "https://laughsncrafts.com", image: img("photo-1452860606245-08befc0ff44b", 1200), alt: "Colourful craft materials on a table", copy: "Art and craft classes hosted with small local businesses across Colorado. The site lists upcoming classes, private classes and products to shop.", status: "Selected website work. Visit the live site to see it." },   { name: "Tong + Evan", place: "Wedding website", kind: "Website work", link: "https://www.evandavidlin.com/", image: img("photo-1519741497674-611481863552", 1200), alt: "A couple holding hands on their wedding day", copy: "A wedding website for Tong and Evan, with their story, travel and accommodation details, activities, registry and guest questions in one place.", status: "Selected website work. Visit the live site to see it." },   { name: "Empower Family Therapy", place: "Oak Park and Chicago", kind: "Website work", link: "https://empowerfamilytherapy.com/", image: img("photo-1511895426328-dc8714191300", 1200), alt: "A family spending time together at home", copy: "A therapy practice for couples, kids, teens and families, with in person sessions in Oak Park and Chicago and virtual sessions further afield.", status: "Selected website work. Visit the live site to see it." },   { name: "Evolve Healing Institute", place: "Sunshine Coast, Australia", kind: "Website work", link: "https://www.evolvehealing.net/", image: img("photo-1544161515-4ab6ce6db874", 1200), alt: "A calm spa setting with stones and towels", copy: "Online crystal and energy healing courses, including certified practitioner training, plus a shop for crystals and course materials.", status: "Selected website work. Visit the live site to see it." },   { name: "Cupcake and a Smile",
     place: "Houston",
     kind: "Ideas requested by the owner",
     image: IMAGES.cupcake,
@@ -183,7 +183,7 @@ export const ENGAGEMENTS = [
 
 export function Engagements({ dark = true }: { dark?: boolean }) {
   return (
-    <div className="mt-14 grid gap-6 md:grid-cols-2">
+    <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {ENGAGEMENTS.map((e) => (
         <article
           key={e.name}
@@ -200,7 +200,7 @@ export function Engagements({ dark = true }: { dark?: boolean }) {
             <h3 className={`mt-3 text-2xl font-bold ${dark ? "text-white" : "text-foreground"}`}>{e.name}</h3>
             <p className={`mt-3 leading-relaxed ${dark ? "text-white/70" : "text-muted-foreground"}`}>{e.copy}</p>
             <p className={`mt-5 border-t pt-4 text-sm leading-relaxed ${dark ? "border-white/10 text-white/55" : "border-border text-muted-foreground"}`}>
-              {e.status}
+              {e.status}{e.link ? (<a href={e.link} target="_blank" rel="noreferrer" className="mt-3 flex items-center gap-1.5 font-semibold text-amber-400 hover:text-amber-300">Visit site <ArrowUpRight className="h-4 w-4" /></a>) : null}
             </p>
           </div>
         </article>
@@ -268,7 +268,7 @@ export function Process() {
 
 const FEEDBACK = [
   {
-    name: "Cupcake and a Smile",
+    name: "Laughs n Crafts", place: "Colorado", kind: "Website work", link: "https://laughsncrafts.com", image: img("photo-1452860606245-08befc0ff44b", 1200), alt: "Colourful craft materials on a table", copy: "Art and craft classes hosted with small local businesses across Colorado. The site lists upcoming classes, private classes and products to shop.", status: "Selected website work. Visit the live site to see it." },   { name: "Tong + Evan", place: "Wedding website", kind: "Website work", link: "https://www.evandavidlin.com/", image: img("photo-1519741497674-611481863552", 1200), alt: "A couple holding hands on their wedding day", copy: "A wedding website for Tong and Evan, with their story, travel and accommodation details, activities, registry and guest questions in one place.", status: "Selected website work. Visit the live site to see it." },   { name: "Empower Family Therapy", place: "Oak Park and Chicago", kind: "Website work", link: "https://empowerfamilytherapy.com/", image: img("photo-1511895426328-dc8714191300", 1200), alt: "A family spending time together at home", copy: "A therapy practice for couples, kids, teens and families, with in person sessions in Oak Park and Chicago and virtual sessions further afield.", status: "Selected website work. Visit the live site to see it." },   { name: "Evolve Healing Institute", place: "Sunshine Coast, Australia", kind: "Website work", link: "https://www.evolvehealing.net/", image: img("photo-1544161515-4ab6ce6db874", 1200), alt: "A calm spa setting with stones and towels", copy: "Online crystal and energy healing courses, including certified practitioner training, plus a shop for crystals and course materials.", status: "Selected website work. Visit the live site to see it." },   { name: "Cupcake and a Smile",
     place: "Houston",
     copy: "Owner Sharndell Carr reached out and asked for ideas. That request led to suggestions for a catering page, direct enquiries, and Google visibility.",
     note: "A conversation, not a testimonial.",
@@ -283,7 +283,7 @@ const FEEDBACK = [
 
 export function Feedback() {
   return (
-    <div className="mt-14 grid gap-6 md:grid-cols-2">
+    <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {FEEDBACK.map((f) => (
         <figure key={f.name} className="lift flex flex-col rounded-[1.75rem] bg-white p-7 ring-1 ring-border">
           <span className="display text-5xl leading-none text-amber-500">&ldquo;</span>
