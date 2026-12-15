@@ -29,17 +29,17 @@ function ServicesPage() {
     <>
       <PageHero
         eyebrow="Services"
-        title="Clear help for your website."
-        copy="Pick the piece you need. A redesign, better Google visibility, or someone steady to look after the site. We can keep the scope small and sensible."
+        title="Help that moves your business forward."
+        copy="Choose a package, see exactly what is included, and book a call to talk it through. No pressure, no jargon."
         image={IMAGES.desk}
-        imageAlt="A laptop and notebook on a tidy desk"
+        imageAlt="Screenshot of the Tong and Evan wedding website"
       />
       <section className="bg-cream py-20 sm:py-24">
         <div className="wrap">
           <SectionHead
             eyebrow="What I do"
-            title="Six ways I can help"
-            copy="Every job starts with a look at what you have now. Then I tell you what I would change first, and what can wait."
+            title="Three clear packages"
+            copy="Every job starts with a look at what you have now. Then I recommend the smallest package that will make a real difference."
           />
           <ServicesList />
         </div>

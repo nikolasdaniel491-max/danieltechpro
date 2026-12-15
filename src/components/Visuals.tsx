@@ -47,7 +47,7 @@ export function HeroVisual() {
       <div className={`relative ${frame} bg-[#0b1626]`}>
         <div className="flex items-center gap-2 border-b border-white/10 bg-white/5 px-4 py-3">
           <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
-          <span className="h-2.5 w-2.5 rounded-full bg-amber-300/80" />
+          <span className="h-2.5 w-2.5 rounded-full bg-teal-200/80" />
           <span className="h-2.5 w-2.5 rounded-full bg-teal-300/80" />
           <span className="ml-3 flex-1 truncate rounded-full bg-white/5 px-3 py-1 text-[11px] tracking-wide text-white/50">
             your-business-website.com

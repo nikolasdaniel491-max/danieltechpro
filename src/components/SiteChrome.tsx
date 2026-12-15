@@ -25,7 +25,7 @@ const NAV = [
 function Logo() {
   return (
     <Link to="/" className="flex items-center gap-3" aria-label="Daniel Digital Studio home">
-      <span className="display flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-500 text-xl font-extrabold text-ink">
+      <span className="display flex h-11 w-11 items-center justify-center rounded-2xl bg-teal-500 text-xl font-extrabold text-white">
         D
       </span>
       <span className="leading-tight">
@@ -42,10 +42,10 @@ export function CtaBand() {
       <div className="grain-dark mx-auto max-w-7xl overflow-hidden rounded-[2rem] px-7 py-14 text-center text-white sm:px-12 sm:py-16">
         <p className="eyebrow eyebrow-light justify-center">Book a call or start with an email</p>
         <h2 className="mx-auto mt-4 max-w-2xl text-4xl font-bold leading-[1.05] sm:text-5xl">
-          Tell me what your website should do better.
+          Ready for a website that works harder?
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-white/70">
-          Book a call by email with a preferred day and time, or send a few honest lines about your website. I will reply personally.
+          Book a call by email with a preferred day and time, or send a few lines about your business. I will reply personally.
         </p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
           <a href={BOOK_CALL_HREF} className="btn btn-primary">Book a call</a><a href={EMAIL_URL} className="btn btn-outline-light">
@@ -74,7 +74,7 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
                 to={n.to}
                 activeOptions={{ exact: n.to === "/" }}
                 className="text-sm font-medium text-white/75 transition-colors hover:text-white"
-                activeProps={{ className: "text-sm font-semibold text-amber-400" }}
+                activeProps={{ className: "text-sm font-semibold text-teal-300" }}
               >
                 {n.label}
               </Link>
@@ -119,9 +119,9 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
           <div>
             <Logo />
             <p className="mt-6 max-w-sm leading-relaxed text-white/65">
-              I help small businesses look clear and credible online. Redesigns, local SEO, and steady website care, without the jargon.
+              I help small businesses look credible online, get found on Google, and turn visitors into customers.
             </p>
-            <a href={BOOK_CALL_HREF} className="btn btn-primary mt-6">Book a call</a><br /><a href={EMAIL_URL} className="mt-4 inline-flex items-center gap-2 font-semibold text-amber-400 hover:text-amber-300">
+            <a href={BOOK_CALL_HREF} className="btn btn-primary mt-6">Book a call</a><br /><a href={EMAIL_URL} className="mt-4 inline-flex items-center gap-2 font-semibold text-teal-300 hover:text-teal-200">
               <Mail className="h-4 w-4" /> {EMAIL}
             </a>
           </div>
@@ -140,18 +140,18 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-white/45">What I do</p>
             <ul className="mt-5 space-y-3 text-white/75">
-              <li>Website redesigns</li>
-              <li>New small business websites</li>
-              <li>Local SEO and Google visibility</li>
-              <li>Website management</li>
-              <li>Online selling setup</li>
+              <li>Redesign package</li>
+              <li>Grow package</li>
+              <li>Local SEO</li>
+              <li>Care package</li>
+              <li>Booking and ordering paths</li>
             </ul>
           </div>
         </div>
         <div className="border-t border-white/10">
           <div className="wrap flex flex-wrap items-center justify-between gap-3 py-6 text-sm text-white/50">
             <p>Daniel Digital Studio. Run by Nikolas Daniel.</p>
-            <p>Built with care, and kept honest.</p>
+            <p>Websites that turn visitors into customers.</p>
           </div>
         </div>
       </footer>
