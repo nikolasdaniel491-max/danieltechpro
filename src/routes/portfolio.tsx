@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CtaBand } from "@/components/SiteChrome";
 import {
-  Concepts,
   Engagements,
   Feedback,
   IMAGES,
@@ -17,12 +16,12 @@ export const Route = createFileRoute("/portfolio")({
       {
         name: "description",
         content:
-          "Recent work and conversations at Daniel Digital Studio, labelled honestly. Redesign directions, ideas shared, and illustrative concept pages.",
+          "Recent website work and ideas shared by Daniel Digital Studio for small businesses.",
       },
       { property: "og:title", content: "Portfolio | Daniel Digital Studio" },
       {
         property: "og:description",
-        content: "Real businesses, honest labels. See recent work and conversations with Nikolas Daniel.",
+        content: "Real businesses, real websites. See recent work by Nikolas Daniel.",
       },
     ],
   }),
@@ -34,38 +33,28 @@ function PortfolioPage() {
     <>
       <PageHero
         eyebrow="Portfolio"
-        title="Recent work, labelled honestly."
-        copy="No inflated case studies here. Each card says what I actually did, what the owner said, and what is still to come. Concepts are labelled as concepts."
+        title="Work that makes choosing easy."
+        copy="Recent projects and conversations with owners who wanted a clearer, more credible presence online."
         image={IMAGES.shop}
-        imageAlt="Clothing rails inside a bright fashion store"
+        imageAlt="Screenshot of the Laughs n Crafts website"
       />
       <section className="grain-dark py-20 text-white sm:py-24">
         <div className="wrap">
           <SectionHead
             dark
-            eyebrow="Selected engagements"
-            title="Recent work and conversations"
-            copy="Real businesses and real conversations. Ideas shared are labelled as ideas, and website work links to the live sites."
+            eyebrow="Selected work"
+            title="Recent work"
+            copy="Open any project to visit the live site and see the standard for yourself."
           />
           <Engagements />
-        </div>
-      </section>
-      <section className="bg-cream py-20 sm:py-24">
-        <div className="wrap">
-          <SectionHead
-            eyebrow="Design directions"
-            title="Concept pages for local businesses"
-            copy="These are illustrative directions that show how I think about layout, photos and clear next steps. They are not presented as client work."
-          />
-          <Concepts />
         </div>
       </section>
       <section className="bg-surface-2/60 py-20 sm:py-24">
         <div className="wrap">
           <SectionHead
             eyebrow="Feedback"
-            title="The response so far"
-            copy="Summarised from real conversations. I would rather show you this than invent a wall of five star quotes."
+            title="Starting with a conversation"
+            copy="Many projects begin with an owner asking for ideas. Here is how that first step can look."
           />
           <Feedback />
         </div>

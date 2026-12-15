@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CtaBand } from "@/components/SiteChrome";
 import {
-  Concepts,
+  Engagements,
   Feedback,
   IMAGES,
   PageHero,
@@ -15,7 +15,7 @@ export const Route = createFileRoute("/testimonials")({
       {
         name: "description",
         content:
-          "Honest feedback summaries from recent work and conversations at Daniel Digital Studio. No invented testimonials.",
+          "Feedback and recent conversations at Daniel Digital Studio.",
       },
     ],
   }),
@@ -27,29 +27,25 @@ function FeedbackPage() {
     <>
       <PageHero
         eyebrow="Feedback"
-        title="Real responses. No invented quotes."
-        copy="A lot of portfolio sites invent a wall of praise. I would rather show you the actual response from recent conversations, and label it for what it is."
+        title="Real owners. Real conversations."
+        copy="Good work starts with listening. Here is a recent example of an owner reaching out for ideas."
         image={IMAGES.cafe}
-        imageAlt="The front of a small cafe with outdoor seating"
+        imageAlt="Screenshot of the Cupcake and a Smile website"
       />
       <section className="bg-cream py-20 sm:py-24">
         <div className="wrap">
           <SectionHead
             eyebrow="What owners said"
-            title="Feedback so far"
-            copy="These are summaries of real conversations, not polished testimonials. When a project is complete and an owner is happy to be quoted, their words will appear here with permission."
+            title="A recent conversation"
+            copy="Sharndell Carr asked for ideas for Cupcake and a Smile, and we mapped the next steps together."
           />
           <Feedback />
         </div>
       </section>
-      <section className="bg-surface-2/60 py-20 sm:py-24">
+      <section className="grain-dark py-20 text-white sm:py-24">
         <div className="wrap">
-          <SectionHead
-            eyebrow="Design standard"
-            title="Judge the work, not a quote wall"
-            copy="Until verified reviews are published, these illustrative concept directions show the standard I build to."
-          />
-          <Concepts />
+          <SectionHead dark eyebrow="Selected work" title="See the work for yourself" copy="Browse recent projects and visit the live sites." />
+          <Engagements />
         </div>
       </section>
       <CtaBand />

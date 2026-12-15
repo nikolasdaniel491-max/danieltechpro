@@ -48,7 +48,7 @@ function ContactPage() {
         title="Book a call or start with a short email."
         copy="Tell me about your business and what your website should do better. I read every message myself and reply personally."
         image={IMAGES.heroSmall}
-        imageAlt="A customer paying at a small business counter"
+        imageAlt="Screenshot of the Laughs n Crafts website"
       />
       <section className="bg-cream py-20 sm:py-24">
         <div className="wrap grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
@@ -64,14 +64,14 @@ function ContactPage() {
               href={`mailto:${EMAIL}`}
               className="lift mt-9 flex items-center gap-4 rounded-[1.75rem] bg-ink p-7 text-white"
             >
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-amber-500 text-ink">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-teal-500 text-ink">
                 <Mail className="h-7 w-7" />
               </span>
               <span className="min-w-0">
                 <span className="block text-xs font-bold uppercase tracking-[0.16em] text-white/55">Email Nikolas</span>
                 <span className="mt-1 block break-all text-lg font-bold">{EMAIL}</span>
               </span>
-              <ArrowRight className="ml-auto h-5 w-5 shrink-0 text-amber-400" />
+              <ArrowRight className="ml-auto h-5 w-5 shrink-0 text-teal-300" />
             </a>
             <ul className="mt-8 space-y-3 text-muted-foreground">
               {[
@@ -112,7 +112,7 @@ function ContactPage() {
                 value={form.message}
                 onChange={set("message")}
                 className={inputClass}
-                placeholder="A few honest lines are plenty."
+                placeholder="A few lines are plenty."
               />
             </label>
             <button type="submit" className="btn btn-primary mt-7 w-full sm:w-auto">

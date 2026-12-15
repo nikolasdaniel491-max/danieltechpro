@@ -30,8 +30,8 @@ const VALUES = [
     copy: "Before I touch a page, I try to use it the way a busy visitor would. If I get stuck, your customers probably do too.",
   },
   {
-    title: "I say what is true",
-    copy: "Ideas are labelled as ideas. Concepts are labelled as concepts. You will never find invented clients or results on this site.",
+    title: "I keep it clear",
+    copy: "Clear scope, clear quote, clear updates. You always know what is happening and what comes next.",
   },
   {
     title: "I keep it manageable",
@@ -47,7 +47,7 @@ function AboutPage() {
         title="Hi, I am Nikolas Daniel."
         copy="I run Daniel Digital Studio. I help small businesses fix websites that are hard to use, hard to find on Google, or simply out of date."
         image={IMAGES.about}
-        imageAlt="People working together around a table"
+        imageAlt="Screenshot of the Laughs n Crafts website"
       />
       <section className="bg-cream py-20 sm:py-24">
         <div className="wrap grid gap-14 lg:grid-cols-2">
@@ -65,7 +65,7 @@ function AboutPage() {
             {VALUES.map((v) => (
               <article key={v.title} className="lift rounded-[1.75rem] bg-white p-7 ring-1 ring-border">
                 <h3 className="flex items-center gap-3 text-xl font-bold text-foreground">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-amber-500/20 text-primary">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-teal-500/20 text-primary">
                     <Check className="h-5 w-5" />
                   </span>
                   {v.title}
@@ -79,7 +79,7 @@ function AboutPage() {
       <Platforms />
       <section className="grain-dark py-20 text-white sm:py-24">
         <div className="wrap">
-          <SectionHead dark eyebrow="Recent work" title="Who I have been talking with" />
+          <SectionHead dark eyebrow="Recent work" title="Recent work" />
           <Engagements />
         </div>
       </section>
