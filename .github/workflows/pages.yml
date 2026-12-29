@@ -70,7 +70,7 @@ jobs:
           EOF
             node prerender.mjs
           fi
-          if [ -f _site/index.html ] && [ ! -f _site/404.html ]; then
+          if [ -f index.html ]; then cp index.html _site/index.html; fi; if [ -f _site/index.html ]; then
             cp _site/index.html _site/404.html
           fi
           echo "danieldigitalstudio.is-a.dev" > _site/CNAME
